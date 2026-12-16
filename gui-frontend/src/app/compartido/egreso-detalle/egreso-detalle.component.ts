@@ -9,6 +9,7 @@ import { Row } from '../../models/shared.model';
   styles: [':host{display:contents}'],
 })
 export class EgresoDetalleComponent implements OnInit {
+  unitsPage = 0;
   @Input() row: Row = {};
   @Output() busyChange = new EventEmitter<boolean>();
   detail: { units: Row[]; documents: Row[] } | null = null;

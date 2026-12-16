@@ -1,5 +1,5 @@
 <section class="product-gallery" aria-label="Fotos del producto">
-  <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <div class="product-photo-stage">
     <img
       *ngIf="selected"
@@ -67,7 +67,12 @@
         Retirar foto
       </button>
     </div>
-    <div *ngIf="pendingRemove" class="product-photo-confirm" role="alert">
+    <div
+      *ngIf="pendingRemove"
+      class="product-photo-confirm"
+      role="group"
+      aria-label="Confirmar retiro de foto"
+    >
       <p>¿Retirar esta foto de todas las unidades del producto?</p>
       <button
         type="button"

@@ -110,6 +110,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
       )
       .join(' ');
   }
+  /** Escala y etiquetas de presentación; las cantidades provienen del resumen autorizado. */
+  get chartMax(): number {
+    return Math.max(1, ...this.analytics.monthly.map((item) => Number(item.count)));
+  }
+  get chartPoints(): { x: number; y: number; count: number; label: string }[] {
+    return this.analytics.monthly.map((item, index) => ({
+      x: 45 + (index * 590) / Math.max(this.analytics.monthly.length - 1, 1),
+      y: 180 - (Number(item.count) / this.chartMax) * 130,
+      count: Number(item.count),
+      label: item.label,
+    }));
+  }
+  get chartDescription(): string {
+    return (
+      'Eventos mensuales del Kardex, incluidos los ingresos. ' +
+      this.analytics.monthly.map((item) => item.label + ': ' + item.count).join('; ')
+    );
+  }
   get gradient(): string {
     // Evita un conic-gradient vacío cuando no hay activos.
     if (!this.total) return '#dbe8df';

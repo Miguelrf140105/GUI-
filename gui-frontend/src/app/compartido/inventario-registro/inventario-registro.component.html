@@ -7,9 +7,7 @@
   novalidate
 >
   <div class="registration-fields" [attr.aria-busy]="busy">
-    <div *ngIf="error" class="alert error registration-error" role="alert" tabindex="-1">
-      {{ error }}
-    </div>
+    <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
     <div class="modal-body registration-body" [attr.inert]="busy ? '' : null">
       <div class="form-note">
         <gui-icon name="Info"></gui-icon
@@ -114,6 +112,48 @@
                 maxlength="101000"
               ></textarea>
             </label>
+            <!-- El costo es por unidad; la categoría contable es independiente del tipo operativo. -->
+            <label
+              >Precio por unidad (S/) *
+              <input
+                type="number"
+                [name]="'price-' + line.key"
+                [(ngModel)]="line.unitPrice"
+                required
+                min="0"
+                max="999999999999.99"
+                step="0.01"
+              />
+              <small>Importe por unidad que Contabilidad incorpora al activo.</small>
+            </label>
+            <label
+              >Categoría contable *
+              <select
+                [name]="'accounting-' + line.key"
+                [(ngModel)]="line.accountingCategoryId"
+                required
+              >
+                <option [ngValue]="''">Seleccionar categoría contable</option>
+                <option *ngFor="let policy of accountingPolicies" [ngValue]="policy.categoryId">
+                  {{ policy.accountCode }} · {{ policy.name }} ·
+                  {{ policy.depreciable ? policy.annualRate + '% anual' : 'No depreciable' }}
+                </option>
+              </select>
+            </label>
+            <label
+              >Disponible para uso desde
+              <input
+                type="date"
+                [name]="'use-date-' + line.key"
+                [(ngModel)]="line.availableForUseDate"
+              />
+              <small>Si está pendiente, se conserva el precio sin iniciar depreciación.</small>
+            </label>
+            <ng-container [guiNotify]="policyError ? policyError : ''" tone="error"></ng-container>
+            <p class="full-width">
+              Línea recta mensual: (precio − residual) ÷ vida útil en meses. Se reconoce el mes de
+              puesta en uso al cierre del mes.
+            </p>
             <label *ngFor="let field of fieldsFor(line.familyId); trackBy: trackSpecification"
               >{{ field.name }}{{ field.unit ? ' (' + field.unit + ')' : ''
               }}{{ field.required ? ' *' : ''
@@ -191,7 +231,17 @@
               {{ newProvider ? 'Elegir existente' : 'Nuevo proveedor' }}
             </button>
           </div>
-          <p *ngIf="newProvider" role="status" class="registration-help">{{ providerMessage }}</p>
+          <ng-container
+            [guiNotify]="
+              newProvider &&
+              (providerSearch === 'found' ||
+                providerSearch === 'missing' ||
+                providerSearch === 'error')
+                ? providerMessage
+                : ''
+            "
+            [tone]="providerSearch === 'error' ? 'error' : 'info'"
+          ></ng-container>
           <div *ngIf="newProvider" class="form-grid">
             <label *ngFor="let field of providerFields"
               >{{ field.label }}{{ field.required ? ' *' : ''
@@ -347,7 +397,17 @@
         <h3>Revisa antes de registrar</h3>
         <ul>
           <li *ngFor="let line of lines">
-            <span>{{ line.name || 'Producto por completar' }}</span
+            <span
+              >{{ line.name || 'Producto por completar' }}
+              <small>
+                ·
+                {{
+                  line.unitPrice === ''
+                    ? 'Precio pendiente'
+                    : (line.unitPrice | currency : 'PEN' : 'S/ ' : '1.2-2')
+                }}
+                por unidad</small
+              > </span
             ><strong>{{ line.quantity || 0 }} {{ units(line.quantity) }}</strong>
           </li>
         </ul>

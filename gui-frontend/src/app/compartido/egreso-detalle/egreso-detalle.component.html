@@ -1,5 +1,5 @@
 <div class="modal-body">
-  <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <gui-loading *ngIf="!detail && !error"></gui-loading>
   <ng-container *ngIf="detail">
     <div class="form-note">
@@ -15,7 +15,7 @@
     <section class="form-section">
       <h3>Unidades egresadas · {{ detail.units.length }}</h3>
       <div class="table-scroll">
-        <table>
+        <table class="mobile-card-table" role="table">
           <thead>
             <tr>
               <th>Código</th>
@@ -29,19 +29,25 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let unit of detail.units">
-              <td class="code">{{ unit.code }}</td>
-              <td>{{ unit.name }}</td>
-              <td>{{ unit.serial || '—' }}</td>
-              <td>{{ unit.origin || '—' }}</td>
-              <td>{{ unit.reason }}</td>
-              <td>{{ unit.authorizedBy }}</td>
-              <td>{{ unit.confirmedBy }}</td>
-              <td>{{ unit.date | date : 'dd MMM yyyy HH:mm' }}</td>
+            <tr *ngFor="let unit of detail.units | slice : unitsPage * 10 : (unitsPage + 1) * 10">
+              <td data-label="Código" class="code">{{ unit.code }}</td>
+              <td class="mobile-primary" data-label="Producto">{{ unit.name }}</td>
+              <td data-label="Serie">{{ unit.serial || '—' }}</td>
+              <td data-label="Origen">{{ unit.origin || '—' }}</td>
+              <td data-label="Motivo">{{ unit.reason }}</td>
+              <td data-label="Autorizó">{{ unit.authorizedBy }}</td>
+              <td data-label="Confirmó">{{ unit.confirmedBy }}</td>
+              <td data-label="Fecha">{{ unit.date | date : 'dd MMM yyyy HH:mm' }}</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <gui-pagination
+        label="Unidades del egreso"
+        [(page)]="unitsPage"
+        [count]="(detail.units | slice : unitsPage * 10 : (unitsPage + 1) * 10).length"
+        [hasMore]="(unitsPage + 1) * 10 < detail.units.length"
+      ></gui-pagination>
     </section>
     <section class="form-section">
       <h3>Documentos de respaldo</h3>

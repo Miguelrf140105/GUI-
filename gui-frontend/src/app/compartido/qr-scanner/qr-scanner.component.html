@@ -2,7 +2,7 @@
   <p>
     Apunta la cámara a la etiqueta QR del activo. Al leerla se abrirá su ficha, según tus permisos.
   </p>
-  <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <video
     #preview
     autoplay

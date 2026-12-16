@@ -6,8 +6,12 @@ import { Lookups, Page, Row } from '../../models/shared.model';
 @Injectable({ providedIn: 'root' })
 export class CatalogosService {
   constructor(private api: ApiService) {}
-  pagina(module: number, page = 0): Observable<Page> {
-    return this.api.get('/modules/' + module + '?page=' + page + '&size=50');
+  pagina(module: number, page = 0, groupCode = ''): Observable<Page> {
+    const group = module === 110 && groupCode ? '&groupCode=' + encodeURIComponent(groupCode) : '';
+    return this.api.get('/modules/' + module + '?page=' + page + '&size=10' + group);
+  }
+  gruposConfiguracion(): Observable<Row[]> {
+    return this.api.get('/configuration/groups');
   }
   /** El árbol necesita todas las páginas autorizadas, aunque la tabla muestre solo una. */
   arbolUbicaciones(): Observable<Row[]> {

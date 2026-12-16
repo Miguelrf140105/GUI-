@@ -120,6 +120,42 @@ describe('Formularios del editor con plantilla real', () => {
     });
   }
 
+  it('explica la contraseña corta y permite dejar vacía la contraseña opcional al editar', async () => {
+    const fixture = TestBed.createComponent(EditorComponent);
+    fixture.componentInstance.kind = 'user';
+    fixture.componentInstance.row = {
+      id: 99,
+      name: 'Prueba',
+      username: 'qa',
+      email: 'qa@example.invalid',
+    };
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.componentInstance.ready = true;
+    const password = fixture.nativeElement.querySelector(
+      'input[type=password]'
+    ) as HTMLInputElement;
+    password.value = 'corta';
+    password.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.nativeElement
+      .querySelector('form')
+      .dispatchEvent(new Event('submit', { cancelable: true }));
+    fixture.detectChanges();
+    expect(fixture.componentInstance.error).toBe(
+      'La contraseña debe tener al menos 14 caracteres.'
+    );
+    expect(fixture.nativeElement.querySelector('.field-error')).toBeNull();
+    expect(password.getAttribute('aria-invalid')).toBe('true');
+    password.value = '';
+    password.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(password.classList.contains('ng-invalid')).toBeFalse();
+    expect(password.getAttribute('aria-invalid')).toBeNull();
+    fixture.destroy();
+  });
   it('marca el correo inválido antes de enviar el formulario', async () => {
     const fixture = TestBed.createComponent(EditorComponent);
     fixture.componentInstance.kind = 'institution';

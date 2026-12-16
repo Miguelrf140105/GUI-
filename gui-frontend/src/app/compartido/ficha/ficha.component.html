@@ -13,7 +13,6 @@
       </button>
     </div>
     <div class="asset-summary">
-
       <span class="code">{{ asset.code }}</span>
       <h2>{{ asset.name }}</h2>
       <div class="asset-badges">
@@ -46,6 +45,7 @@
     </div>
     <div class="drawer-tabs">
       <button [class.active]="tab === 'history'" (click)="tab = 'history'">Kardex</button
+      ><button [class.active]="tab === 'valuation'" (click)="tab = 'valuation'">Valoración</button
       ><button [class.active]="tab === 'info'" (click)="tab = 'info'">Información</button
       ><button [class.active]="tab === 'specs'" (click)="tab = 'specs'">Especificaciones</button
       ><button *ngIf="auth.can(701)" [class.active]="tab === 'files'" (click)="tab = 'files'">
@@ -53,7 +53,7 @@
       </button>
     </div>
     <div class="drawer-body">
-      <div *ngIf="error" class="alert error">{{ error }}</div>
+      <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
       <gui-loading *ngIf="busy"></gui-loading
       ><ng-container *ngIf="!busy"
         ><ng-container *ngIf="tab === 'history'"
@@ -92,6 +92,136 @@
             detail="Los eventos aparecerán al ejecutar operaciones."
           ></gui-empty
         ></ng-container>
+        <section *ngIf="tab === 'valuation'" class="valuation-panel">
+          <h3>Precio y depreciación en soles</h3>
+          <ng-container
+            [guiNotify]="valuationError ? valuationError : ''"
+            tone="error"
+          ></ng-container>
+          <form (ngSubmit)="calculate()">
+            <label
+              >Fecha de corte<input type="date" name="cutoff" [(ngModel)]="cutoff" required
+            /></label>
+            <button class="button secondary" [disabled]="valuationBusy || !cutoff">Calcular</button>
+          </form>
+          <ng-container *ngIf="valuation.configured">
+            <dl class="detail-grid">
+              <div>
+                <dt>Categoría contable</dt>
+                <dd>{{ valuation.accountCode }} · {{ valuation.accountingCategory }}</dd>
+              </div>
+              <div>
+                <dt>Precio por unidad</dt>
+                <dd>{{ valuation.unitPrice | currency : 'PEN' : 'S/ ' : '1.2-2' }}</dd>
+              </div>
+              <div>
+                <dt>Valor residual</dt>
+                <dd>{{ valuation.residualValue | currency : 'PEN' : 'S/ ' : '1.2-2' }}</dd>
+              </div>
+              <div>
+                <dt>Vida útil</dt>
+                <dd>
+                  {{
+                    valuation.depreciable ? valuation.usefulLifeMonths + ' meses' : 'No depreciable'
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt>Disponible para uso</dt>
+                <dd>
+                  {{
+                    valuation.availableForUseDate
+                      ? (valuation.availableForUseDate | date : 'dd/MM/yyyy')
+                      : 'Pendiente'
+                  }}
+                </dd>
+              </div>
+              <div>
+                <dt>Cuota anual teórica</dt>
+                <dd>{{ valuation.annualDepreciation | currency : 'PEN' : 'S/ ' : '1.2-2' }}</dd>
+              </div>
+              <div>
+                <dt>Acumulada al {{ valuation.cutoffDate | date : 'dd/MM/yyyy' }}</dt>
+                <dd>
+                  {{ valuation.accumulatedDepreciation | currency : 'PEN' : 'S/ ' : '1.2-2' }}
+                </dd>
+              </div>
+              <div>
+                <dt>Valor neto antes de baja</dt>
+                <dd>{{ valuation.carryingAmount | currency : 'PEN' : 'S/ ' : '1.2-2' }}</dd>
+              </div>
+            </dl>
+            <p *ngIf="valuation.disposalDate">
+              Salida definitiva: {{ valuation.disposalDate | date : 'dd/MM/yyyy' }}. El cálculo se
+              detiene en esa fecha; este importe no representa un saldo contable posterior a la
+              baja.
+            </p>
+            <p>
+              Línea recta: (precio − residual) ÷ meses de vida útil. Se reconoce cada mes a su
+              cierre, incluido el mes inicial. Política conservada: revisión
+              {{ valuation.policyVersion }}.
+            </p>
+          </ng-container>
+          <p *ngIf="!valuation.configured">
+            Sin valoración registrada. No se ha supuesto un precio de cero.
+          </p>
+          <form
+            *ngIf="
+              (!valuation.configured || !valuation.availableForUseDate) &&
+              auth.can(302) &&
+              auth.can(504) &&
+              (asset.stateId === 10 || asset.stateId === 11)
+            "
+            #initialValuation="ngForm"
+            (ngSubmit)="saveValuation()"
+          >
+            <fieldset [disabled]="valuationBusy">
+              <legend>
+                {{
+                  valuation.configured ? 'Completar puesta en uso' : 'Registrar valoración inicial'
+                }}
+              </legend>
+              <label
+                >Precio por unidad (S/) *<input
+                  type="number"
+                  name="initialPrice"
+                  [(ngModel)]="valuationForm.unitPrice"
+                  required
+                  min="0"
+                  max="999999999999.99"
+                  step="0.01"
+                  [readonly]="valuation.configured"
+              /></label>
+              <label
+                >Categoría contable *<select
+                  name="initialPolicy"
+                  [(ngModel)]="valuationForm.accountingCategoryId"
+                  required
+                  [disabled]="valuation.configured"
+                >
+                  <option [ngValue]="null">Seleccionar</option>
+                  <option *ngFor="let p of policies" [ngValue]="p.categoryId">
+                    {{ p.accountCode }} · {{ p.name }}
+                  </option>
+                </select></label
+              >
+              <label
+                >Disponible para uso desde<input
+                  type="date"
+                  name="initialStart"
+                  [(ngModel)]="valuationForm.availableForUseDate"
+                  [required]="valuation.configured"
+              /></label>
+              <p>
+                El precio y la política se conservan por unidad. Verifica los datos antes de
+                guardar.
+              </p>
+              <button class="button primary" [disabled]="initialValuation.invalid || valuationBusy">
+                Guardar valoración
+              </button>
+            </fieldset>
+          </form>
+        </section>
         <dl *ngIf="tab === 'info'" class="detail-grid">
           <div *ngFor="let item of details">
             <dt>{{ item[0] }}</dt>

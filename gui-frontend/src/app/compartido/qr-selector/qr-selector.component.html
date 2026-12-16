@@ -46,8 +46,8 @@
         [continuous]="true"
         (read)="scanValue($event)"
       ></gui-qr-scanner>
-      <p *ngIf="scanMessage" role="status" class="qr-scan-success">{{ scanMessage }}</p>
-      <p *ngIf="scanError" role="alert" class="alert error">{{ scanError }}</p>
+      <ng-container [guiNotify]="scanMessage ? scanMessage : ''" tone="success"></ng-container>
+      <ng-container [guiNotify]="scanError ? scanError : ''" tone="error"></ng-container>
     </section>
     <div class="qr-search">
       <gui-icon name="Search"></gui-icon
@@ -88,9 +88,10 @@
     <div *ngIf="loading" class="qr-select-state" role="status">
       Buscando activos del inventario…
     </div>
-    <div *ngIf="error" class="alert error" role="alert">
-      {{ error }} <button type="button" class="text-button" (click)="load()">Reintentar</button>
-    </div>
+    <ng-container [guiNotify]="error" tone="error"></ng-container>
+    <button *ngIf="error" type="button" class="button secondary" (click)="load()">
+      Reintentar
+    </button>
     <ng-container *ngIf="!loading && !error">
       <div class="qr-result-heading">
         <span

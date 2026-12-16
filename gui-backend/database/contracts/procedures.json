@@ -1,0 +1,2759 @@
+[
+  {
+    "procedure": "INV.CON_ACTIVO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ActivoPorQR",
+        "type": 1
+      },
+      {
+        "procedure": "INV.sp_Kardex_ObtenerHistorialProducto",
+        "type": 2
+      },
+      {
+        "procedure": "INV.sp_Especificaciones",
+        "type": 3
+      },
+      {
+        "procedure": "INV.sp_ActivoBuscar",
+        "type": 4
+      },
+      {
+        "procedure": "INV.sp_ActivoEdicionObtener",
+        "type": 5
+      },
+      {
+        "procedure": "INV.sp_ActivoEdicionCampos",
+        "type": 6
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@token": "@LGTOKENQ",
+      "@activo": "@LIACTIVO",
+      "@consulta": "@LSBUSCAR",
+      "@familia": "@LIFAMILI"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGTOKENQ",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSBUSCAR",
+        "type": "nvarchar",
+        "length": "400",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIFAMILI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Activo Por QR",
+      "2": "Kardex_Obtener Historial Producto",
+      "3": "Especificaciones",
+      "4": "Activo Buscar",
+      "5": "Activo Edicion Obtener",
+      "6": "Activo Edicion Campos",
+      "7": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.SQL_ACTIVO",
+    "kind": "write",
+    "types": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ActivoEditar",
+        "type": 2
+      },
+      {
+        "procedure": "INV.sp_ActivoEliminar",
+        "type": 3
+      },
+      {
+        "procedure": "INV.sp_ActivoCambiarNombre",
+        "type": 4
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@activo": "@LIACTIVO",
+      "@datos": "@LXDATOSX",
+      "@nombre": "@LSNOMBRE",
+      "@anterior": "@LSANTERI"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSNOMBRE",
+        "type": "nvarchar",
+        "length": "400",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSANTERI",
+        "type": "nvarchar",
+        "length": "400",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "2": "Activo Editar",
+      "3": "Activo Eliminar",
+      "4": "Activo Cambiar Nombre",
+      "1": "Registrar unidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_CONFIGURACION",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ConfiguracionGrupos",
+        "type": 1
+      },
+      {
+        "procedure": "INV.sp_ConfiguracionListar",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@codigogrupo": "@LSCODGRU",
+      "@offset": "@LIOFFSET",
+      "@take": "@LITOMAR"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSCODGRU",
+        "type": "nvarchar",
+        "length": "100",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Configuracion Grupos",
+      "2": "Configuracion Listar",
+      "3": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_LISTADO",
+    "kind": "compatibility",
+    "types": [
+      10,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120,
+      130,
+      140
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_Listar",
+        "type": null
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@offset": "@LIOFFSET",
+      "@take": "@LITOMAR"
+    },
+    "entityScoped": false,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {}
+  },
+  {
+    "procedure": "INV.CON_CATALOGO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_Lookup",
+        "type": null
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {}
+  },
+  {
+    "procedure": "INV.CON_RESUMEN",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_Dashboard",
+        "type": null
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "3": "Indicadores del resumen"
+    }
+  },
+  {
+    "procedure": "INV.SQL_REGISTRO",
+    "kind": "compatibility",
+    "types": [
+      202,
+      302,
+      402,
+      403,
+      404,
+      405,
+      502,
+      503,
+      602,
+      702,
+      703,
+      704,
+      1002,
+      1102,
+      1103,
+      1303,
+      1403
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_Gestionar",
+        "type": null
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@datos": "@LXDATOSX",
+      "@resultadoid": "@LINUMRES",
+      "@devolver": "@LBDEVOLV"
+    },
+    "entityScoped": false,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {}
+  },
+  {
+    "procedure": "INV.CON_INGRESO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_IngresoDetalle",
+        "type": null
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LIIDREGI"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "4": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_PROVEEDOR",
+    "kind": "read",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ProveedorPorDocumento",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@documento": "@LSDOCUME"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSDOCUME",
+        "type": "nvarchar",
+        "length": "60",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Proveedor Por Documento",
+      "2": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.SQL_INVENTARIO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_InventarioRegistrar",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@datos": "@LXDATOSX"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Inventario Registrar"
+    }
+  },
+  {
+    "procedure": "INV.CON_SERVICIO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ContextoServicio",
+        "type": null
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LIIDREGI",
+      "@clave": "@LGCLAVE"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGCLAVE",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {}
+  },
+  {
+    "procedure": "INV.SQL_MOVIMIENTO",
+    "kind": "write",
+    "types": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_LoteMovimientoReservar",
+        "type": 1
+      },
+      {
+        "procedure": "INV.sp_MovimientoVincularLote",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@clave": "@LGCLAVE",
+      "@huella": "@LSHUELLA",
+      "@movimiento": "@LIMOVIMI"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGCLAVE",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSHUELLA",
+        "type": "char",
+        "length": "64",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIMOVIMI",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Lote Movimiento Reservar",
+      "2": "Movimiento Vincular Lote",
+      "3": "Solicitar movimiento",
+      "4": "Autorizar movimiento",
+      "5": "Despachar movimiento",
+      "6": "Recibir movimiento"
+    }
+  },
+  {
+    "procedure": "INV.CON_EGRESO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_Egresos",
+        "type": null
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LIIDREGI",
+      "@offset": "@LIOFFSET",
+      "@take": "@LITOMAR"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {}
+  },
+  {
+    "procedure": "INV.SQL_EGRESO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_EgresoDocumento",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LIIDREGI",
+      "@documento": "@LIDOCUME"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIDOCUME",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Egreso Documento"
+    }
+  },
+  {
+    "procedure": "INV.CON_DEPRECIACION",
+    "kind": "read",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_PoliticasDepreciacion",
+        "type": 1
+      },
+      {
+        "procedure": "INV.sp_ValoracionObtener",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@activo": "@LIACTIVO"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Politicas Depreciacion",
+      "2": "Valoracion Obtener"
+    }
+  },
+  {
+    "procedure": "INV.SQL_VALORACION",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "INV.sp_ValoracionInicial",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@activo": "@LIACTIVO",
+      "@datos": "@LXDATOSX"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Valoracion Inicial"
+    }
+  },
+  {
+    "procedure": "SEC.CON_USUARIO",
+    "kind": "read",
+    "types": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "SEC.sp_VersionClave",
+        "type": 1
+      },
+      {
+        "procedure": "SEC.sp_Login",
+        "type": 2
+      },
+      {
+        "procedure": "SEC.sp_Identidad",
+        "type": 3
+      },
+      {
+        "procedure": "SEC.sp_UsuarioAsignaciones",
+        "type": 4
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@username": "@LSUSUARI",
+      "@id": "@LIIDREGI",
+      "@vista": "@LITIPCON"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSUSUARI",
+        "type": "nvarchar",
+        "length": "160",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITIPCON",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Version Clave",
+      "2": "Login",
+      "3": "Identidad",
+      "4": "Usuario Asignaciones",
+      "5": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "SEC.SQL_USUARIO",
+    "kind": "write",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "SEC.sp_UsuarioGuardar",
+        "type": 1
+      },
+      {
+        "procedure": "SEC.sp_Bootstrap",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LIIDREGI",
+      "@username": "@LSUSUARI",
+      "@nombre": "@LSNOMBRE",
+      "@correo": "@LSCORREO",
+      "@hash": "@LSHASH",
+      "@estado": "@LIESTADO",
+      "@roles": "@LXROLES",
+      "@alcances": "@LXALCANC",
+      "@global": "@LBGLOBAL"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIIDREGI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSUSUARI",
+        "type": "nvarchar",
+        "length": "160",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSNOMBRE",
+        "type": "nvarchar",
+        "length": "300",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSCORREO",
+        "type": "nvarchar",
+        "length": "300",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSHASH",
+        "type": "varchar",
+        "length": "100",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIESTADO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXROLES",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXALCANC",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LBGLOBAL",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Usuario Guardar",
+      "2": "Bootstrap"
+    }
+  },
+  {
+    "procedure": "SEC.CON_ROL",
+    "kind": "read",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 47,
+    "legacyAdapters": [
+      {
+        "procedure": "SEC.sp_RolPermisos",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 47,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@rol": "@LIROL"
+    },
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIROL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Rol Permisos",
+      "2": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "SEC.SQL_RECUPERACION",
+    "kind": "write",
+    "types": [
+      1,
+      2,
+      3
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "SEC.sp_RecuperacionSolicitar",
+        "type": 1
+      },
+      {
+        "procedure": "SEC.sp_RecuperacionIntentar",
+        "type": 2
+      },
+      {
+        "procedure": "SEC.sp_RecuperacionCompletar",
+        "type": 3
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@correo": "@LSCORREO",
+      "@solicitud": "@LGSOLICI",
+      "@hash": "@LVHASH",
+      "@clave": "@LSCLAVE"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSCORREO",
+        "type": "nvarchar",
+        "length": "300",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGSOLICI",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LVHASH",
+        "type": "varbinary",
+        "length": "32",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSCLAVE",
+        "type": "varchar",
+        "length": "100",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Recuperacion Solicitar",
+      "2": "Recuperacion Intentar",
+      "3": "Recuperacion Completar"
+    }
+  },
+  {
+    "procedure": "DOC.CON_ADJUNTO",
+    "kind": "read",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "DOC.sp_Adjuntos",
+        "type": 1
+      },
+      {
+        "procedure": "DOC.sp_AdjuntoLeer",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@documento": "@LIDOCUME",
+      "@activo": "@LIACTIVO",
+      "@id": "@LGIDREGI"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIDOCUME",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGIDREGI",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Adjuntos",
+      "2": "Adjunto Leer"
+    }
+  },
+  {
+    "procedure": "DOC.SQL_ADJUNTO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "DOC.sp_AdjuntoGuardar",
+        "type": 1
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@id": "@LGIDREGI",
+      "@documento": "@LIDOCUME",
+      "@activo": "@LIACTIVO",
+      "@nombre": "@LSNOMBRE",
+      "@mime": "@LSTIPMIM",
+      "@tamano": "@LITAMANO",
+      "@sha256": "@LSSHA256",
+      "@contenido": "@LVCONTEN"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGIDREGI",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIDOCUME",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIACTIVO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSNOMBRE",
+        "type": "nvarchar",
+        "length": "510",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSTIPMIM",
+        "type": "varchar",
+        "length": "80",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITAMANO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSSHA256",
+        "type": "char",
+        "length": "64",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LVCONTEN",
+        "type": "varbinary",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Adjunto Guardar"
+    }
+  },
+  {
+    "procedure": "DOC.CON_FOTO",
+    "kind": "read",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "DOC.sp_ProductoFotos",
+        "type": 1
+      },
+      {
+        "procedure": "DOC.sp_ProductoFotoLeer",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@producto": "@LIPRODUC",
+      "@id": "@LGIDREGI",
+      "@esminiatura": "@LBESMINI"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIPRODUC",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGIDREGI",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LBESMINI",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Producto Fotos",
+      "2": "Producto Foto Leer"
+    }
+  },
+  {
+    "procedure": "DOC.SQL_FOTO",
+    "kind": "write",
+    "types": [
+      1,
+      2
+    ],
+    "implementationMigration": 45,
+    "legacyAdapters": [
+      {
+        "procedure": "DOC.sp_ProductoFotoGuardar",
+        "type": 1
+      },
+      {
+        "procedure": "DOC.sp_ProductoFotoCambiar",
+        "type": 2
+      }
+    ],
+    "signatureMigration": 46,
+    "parameterConvention": "BDKM",
+    "parameters": {
+      "@tipo": "@LITIPSQL",
+      "@usuario": "@LIUSUARI",
+      "@producto": "@LIPRODUC",
+      "@id": "@LGIDREGI",
+      "@nombre": "@LSNOMBRE",
+      "@sha": "@LSSHA",
+      "@ancho": "@LIANCHO",
+      "@alto": "@LIALTO",
+      "@contenido": "@LVCONTEN",
+      "@miniatura": "@LVMINIAT",
+      "@accion": "@LSACCION"
+    },
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIPRODUC",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LGIDREGI",
+        "type": "uniqueidentifier",
+        "length": "16",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSNOMBRE",
+        "type": "nvarchar",
+        "length": "400",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSSHA",
+        "type": "char",
+        "length": "64",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIANCHO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIALTO",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LVCONTEN",
+        "type": "varbinary",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LVMINIAT",
+        "type": "varbinary",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LSACCION",
+        "type": "varchar",
+        "length": "10",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Producto Foto Guardar",
+      "2": "Producto Foto Cambiar"
+    }
+  },
+  {
+    "procedure": "INV.CON_MOVIMIENTO",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_UBICACION",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_MANTENIMIENTO",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "DOC.CON_DOCUMENTO",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.CON_REPORTE",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "AUD.CON_EVENTO",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Listado autorizado de la entidad"
+    }
+  },
+  {
+    "procedure": "INV.SQL_PRODUCTO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Guardar modelo de producto"
+    }
+  },
+  {
+    "procedure": "INV.SQL_UBICACION",
+    "kind": "write",
+    "types": [
+      1,
+      3
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Guardar ubicación",
+      "3": "Eliminar ubicación"
+    }
+  },
+  {
+    "procedure": "INV.SQL_MANTENIMIENTO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Registrar mantenimiento"
+    }
+  },
+  {
+    "procedure": "DOC.SQL_DOCUMENTO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Registrar documento"
+    }
+  },
+  {
+    "procedure": "INV.SQL_PROVEEDOR",
+    "kind": "write",
+    "types": [
+      1,
+      3
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Guardar proveedor o institución",
+      "3": "Dar de baja proveedor"
+    }
+  },
+  {
+    "procedure": "INV.SQL_INGRESO",
+    "kind": "write",
+    "types": [
+      1,
+      3
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Registrar ingreso",
+      "3": "Anular ingreso"
+    }
+  },
+  {
+    "procedure": "SEC.SQL_ROL",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Guardar rol y permisos"
+    }
+  },
+  {
+    "procedure": "SYST.SQL_PARAMETRO",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Registrar parámetro"
+    }
+  },
+  {
+    "procedure": "INV.SQL_FAMILIA",
+    "kind": "write",
+    "types": [
+      1
+    ],
+    "legacyAdapters": [],
+    "parameterConvention": "BDKM",
+    "implementationMigration": 47,
+    "signatureMigration": 47,
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LXDATOSX",
+        "type": "xml",
+        "length": "-1",
+        "precision": "0",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LINUMRES",
+        "type": "bigint",
+        "length": "8",
+        "precision": "19",
+        "scale": "0",
+        "output": "1"
+      },
+      {
+        "name": "@LBDEVOLV",
+        "type": "bit",
+        "length": "1",
+        "precision": "1",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Registrar familia de producto"
+    }
+  }
+]

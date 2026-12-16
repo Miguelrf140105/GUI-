@@ -14,7 +14,44 @@
   color: #6c7770;
 }
 @media (max-width: 600px) {
+  /* Limita la sangría sin perder la jerarquía ni las acciones de cada ubicación. */
+  .tree-node {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 6px 10px;
+    padding: 12px;
+    padding-left: calc(10px + min(var(--location-depth, 0), 4) * 8px);
+    border-bottom: 1px solid #edf2ee;
+  }
+  .tree-node > .tree-toggle,
+  .tree-node > gui-icon {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    align-self: center;
+  }
+  .tree-node strong {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    font-size: 14px;
+    align-self: center;
+  }
+  .tree-node small,
   .tree-node > span {
-    display: none;
+    display: block;
+    grid-column: 2;
+    margin: 0;
+    font-size: 12px;
+  }
+  .tree-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .tree-actions .icon-button,
+  .tree-toggle {
+    min-width: 44px;
+    min-height: 44px;
   }
 }

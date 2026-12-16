@@ -6,6 +6,8 @@
         class="nav-item"
         [routerLink]="'/' + paths[item.id]"
         routerLinkActive="active"
+        #active="routerLinkActive"
+        [attr.aria-current]="active.isActive ? 'page' : null"
         (click)="layout.mobile = false"
         ><gui-icon [name]="item.icon"></gui-icon><span>{{ item.label }}</span></a
       ></ng-container

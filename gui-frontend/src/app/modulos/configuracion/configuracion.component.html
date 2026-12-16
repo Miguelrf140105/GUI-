@@ -1,1 +1,103 @@
 <gui-listado [moduleId]="110"></gui-listado>
+<section class="accounting-panel" aria-labelledby="accounting-title">
+  <div class="accounting-heading">
+    <div>
+      <h2 id="accounting-title">Cuentas contables y depreciación</h2>
+      <p>Catálogo del control UNID 2026. Las cuentas sin política quedan pendientes de sustento.</p>
+    </div>
+  </div>
+  <ng-container [guiNotify]="error" tone="error"></ng-container>
+  <div class="table-scroll" [attr.aria-busy]="loading">
+    <table class="mobile-card-table" role="table" aria-label="Cuentas contables del Excel">
+      <thead>
+        <tr>
+          <th scope="col">Cuenta</th>
+          <th scope="col">Descripción</th>
+          <th scope="col">Tipo</th>
+          <th scope="col">Tratamiento</th>
+          <th scope="col">Vida útil</th>
+          <th scope="col">Tasa anual</th>
+          <th scope="col">Residual</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let account of accounts" [title]="account.note || account.name">
+          <td data-label="Cuenta">{{ account.accountCode }}</td>
+          <td class="mobile-primary" data-label="Descripción">{{ account.name }}</td>
+          <td data-label="Tipo">
+            {{
+              account.kind === 'ACTIVO'
+                ? 'Costo de activo'
+                : account.kind === 'DEPRECIACION'
+                ? 'Depreciación acumulada'
+                : account.kind === 'INTANGIBLE'
+                ? 'Intangible'
+                : 'Otra cuenta'
+            }}
+          </td>
+          <td data-label="Tratamiento">
+            {{
+              account.policyConfigured
+                ? account.depreciable
+                  ? 'Línea recta'
+                  : 'No depreciable'
+                : account.rateReferenceOnly
+                ? 'Amortización (referencia)'
+                : account.kind === 'ACTIVO'
+                ? 'Pendiente de sustento'
+                : 'Referencia contable'
+            }}
+          </td>
+          <td data-label="Vida útil">
+            {{
+              account.policyConfigured
+                ? account.depreciable
+                  ? account.usefulLifeMonths + ' meses'
+                  : 'No aplica'
+                : account.kind === 'ACTIVO' || account.kind === 'INTANGIBLE'
+                ? 'Sin definir'
+                : 'No aplica'
+            }}
+          </td>
+          <td data-label="Tasa anual">
+            {{
+              account.policyConfigured
+                ? account.depreciable
+                  ? account.annualRate + '%'
+                  : 'No aplica'
+                : account.rateReferenceOnly
+                ? account.annualRate + '% (referencia)'
+                : account.kind === 'ACTIVO' || account.kind === 'INTANGIBLE'
+                ? 'Sin definir'
+                : 'No aplica'
+            }}
+          </td>
+          <td data-label="Residual">
+            {{
+              account.policyConfigured
+                ? account.residualPercent + '%'
+                : account.kind === 'ACTIVO' || account.kind === 'INTANGIBLE'
+                ? 'Sin definir'
+                : 'No aplica'
+            }}
+          </td>
+        </tr>
+        <tr *ngIf="!accounts.length">
+          <td colspan="7">{{ loading ? 'Cargando cuentas…' : 'Sin cuentas disponibles.' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p *ngIf="hasReferenceRate">
+    El 25% de software corresponde a una referencia de amortización con encabezados de 2024. Su
+    aplicación automática está pendiente de revisión contable.
+  </p>
+  <gui-pagination
+    label="Cuentas contables"
+    [page]="accountPage"
+    [count]="accounts.length"
+    [hasMore]="hasMore"
+    [busy]="loading"
+    (pageChange)="load($event)"
+  ></gui-pagination>
+</section>

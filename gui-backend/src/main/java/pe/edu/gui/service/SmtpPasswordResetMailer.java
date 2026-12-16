@@ -41,10 +41,10 @@ public class SmtpPasswordResetMailer implements PasswordResetMailer {
   private static boolean mailbox(String value) {
     if (value == null || value.contains("\r") || value.contains("\n")) return false;
     try {
-      var address = new jakarta.mail.internet.InternetAddress(value, true);
+      var address = new javax.mail.internet.InternetAddress(value, true);
       address.validate();
       return address.getPersonal() == null && value.equals(address.getAddress());
-    } catch (jakarta.mail.internet.AddressException e) {
+    } catch (javax.mail.internet.AddressException e) {
       return false;
     }
   }

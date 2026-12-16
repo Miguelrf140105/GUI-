@@ -1,6 +1,6 @@
 <div class="modal-body">
   <ng-content></ng-content>
-  <div *ngIf="error" class="alert error">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <gui-loading *ngIf="!detail && !error"></gui-loading
   ><ng-container *ngIf="detail"
     ><div class="form-note">
@@ -13,7 +13,7 @@
     <section class="form-section">
       <h3>Productos recibidos</h3>
       <div class="table-scroll">
-        <table>
+        <table class="mobile-card-table" role="table">
           <thead>
             <tr>
               <th>Producto</th>
@@ -22,19 +22,25 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let line of detail.lines">
-              <td>{{ line.name }}</td>
-              <td>{{ line.quantity }}</td>
-              <td>{{ line.registered }}</td>
+            <tr *ngFor="let line of detail.lines | slice : linesPage * 10 : (linesPage + 1) * 10">
+              <td class="mobile-primary" data-label="Producto">{{ line.name }}</td>
+              <td data-label="Recibidas">{{ line.quantity }}</td>
+              <td data-label="Activos registrados">{{ line.registered }}</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <gui-pagination
+        label="Productos recibidos"
+        [(page)]="linesPage"
+        [count]="(detail.lines | slice : linesPage * 10 : (linesPage + 1) * 10).length"
+        [hasMore]="(linesPage + 1) * 10 < detail.lines.length"
+      ></gui-pagination>
     </section>
     <section class="form-section" *ngIf="detail.units">
       <h3>Unidades del ingreso · {{ detail.units.length }}</h3>
       <div class="table-scroll">
-        <table>
+        <table class="mobile-card-table" role="table">
           <thead>
             <tr>
               <th>Código patrimonial</th>
@@ -45,16 +51,22 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let unit of detail.units">
-              <td class="code">{{ unit.code }}</td>
-              <td>{{ unit.name }}</td>
-              <td>{{ unit.serial || '—' }}</td>
-              <td>{{ unit.location || '—' }}</td>
-              <td>{{ unit.status }}</td>
+            <tr *ngFor="let unit of detail.units | slice : unitsPage * 10 : (unitsPage + 1) * 10">
+              <td data-label="Código patrimonial" class="code">{{ unit.code }}</td>
+              <td class="mobile-primary" data-label="Producto">{{ unit.name }}</td>
+              <td data-label="Serie">{{ unit.serial || '—' }}</td>
+              <td data-label="Ubicación actual">{{ unit.location || '—' }}</td>
+              <td data-label="Estado">{{ unit.status }}</td>
             </tr>
           </tbody>
         </table>
       </div>
+      <gui-pagination
+        label="Unidades del ingreso"
+        [(page)]="unitsPage"
+        [count]="(detail.units | slice : unitsPage * 10 : (unitsPage + 1) * 10).length"
+        [hasMore]="(unitsPage + 1) * 10 < detail.units.length"
+      ></gui-pagination>
     </section>
     <section class="form-section">
       <h3>Comprobantes asociados</h3>

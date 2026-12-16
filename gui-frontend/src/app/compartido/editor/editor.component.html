@@ -1,6 +1,6 @@
 <form *ngIf="!assetPickerOpen" #editor="ngForm" (ngSubmit)="submit(editor)" class="editor-form">
   <div class="modal-body" [attr.inert]="busy ? '' : null">
-    <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+    <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
     <div class="form-grid">
       <div *ngFor="let field of fields" [class.full-width]="field.wide">
         <ng-container *ngIf="field.type === 'asset'; else locationField">
@@ -122,32 +122,72 @@
           >
         </div>
       </section>
-      <section class="form-section">
+      <section class="form-section access-scope">
         <h3>Alcance de acceso</h3>
-        <label
-          ><input type="checkbox" name="globalScope" [(ngModel)]="form.globalScope" />Todas las
-          sedes y ubicaciones</label
-        >
-        <div *ngIf="!form.globalScope" class="location-scope" style="display: grid; gap: 12px">
-          <gui-location-picker
-            [locations]="app.options('locations')"
-            label="Ubicación autorizada"
-            name="scopeLocationId"
-            [(ngModel)]="scopeLocationId"
-          ></gui-location-picker>
-          <button
-            type="button"
-            class="button secondary"
-            [disabled]="scopeLocationId === null"
-            (click)="addScope()"
-          >
-            Agregar al alcance
-          </button>
-          <div *ngFor="let id of form.locationIds" class="inline-actions">
-            <span>{{ path(id) }}</span>
-            <button type="button" class="text-button" (click)="toggle('locationIds', id)">
-              Quitar {{ path(id) }}
-            </button>
+        <p class="scope-help">Define en qué sedes y ubicaciones puede trabajar este usuario.</p>
+        <div class="scope-modes" role="group" aria-label="Tipo de alcance de acceso">
+          <label class="scope-choice" [class.scope-choice-selected]="form.globalScope">
+            <input type="radio" name="globalScope" [value]="true" [(ngModel)]="form.globalScope" />
+            <span
+              ><strong>Todas las ubicaciones</strong
+              ><small>Acceso a todas las sedes y sus espacios.</small></span
+            >
+          </label>
+          <label class="scope-choice" [class.scope-choice-selected]="!form.globalScope">
+            <input type="radio" name="globalScope" [value]="false" [(ngModel)]="form.globalScope" />
+            <span
+              ><strong>Ubicaciones específicas</strong
+              ><small>Acceso únicamente a las ubicaciones que agregues.</small></span
+            >
+          </label>
+        </div>
+        <div *ngIf="!form.globalScope" class="scope-details">
+          <div class="scope-picker">
+            <h4>1. Selecciona una ubicación</h4>
+            <p class="scope-help">
+              Elige una sede, un piso o un ambiente. Para incluir una sede completa, pulsa «Usar …
+              como ubicación».
+            </p>
+            <gui-location-picker
+              [locations]="app.options('locations')"
+              label="Ubicación autorizada"
+              name="scopeLocationId"
+              [(ngModel)]="scopeLocationId"
+            ></gui-location-picker>
+            <div class="scope-add">
+              <span>{{
+                scopeLocationId === null
+                  ? 'Selecciona una ubicación para agregarla.'
+                  : 'Ubicación lista para agregar.'
+              }}</span>
+              <button
+                type="button"
+                class="button secondary"
+                [disabled]="scopeLocationId === null"
+                (click)="addScope()"
+              >
+                Agregar ubicación
+              </button>
+            </div>
+          </div>
+          <div class="scope-assigned">
+            <h4>2. Ubicaciones autorizadas ({{ form.locationIds.length }})</h4>
+            <p *ngIf="!form.locationIds.length" class="scope-empty">
+              Aún no agregaste ubicaciones. Agrega al menos una antes de guardar.
+            </p>
+            <ul *ngIf="form.locationIds.length" class="scope-list">
+              <li *ngFor="let id of form.locationIds">
+                <span>{{ path(id) }}</span>
+                <button
+                  type="button"
+                  class="text-button"
+                  [attr.aria-label]="'Quitar ' + path(id)"
+                  (click)="toggle('locationIds', id)"
+                >
+                  Quitar
+                </button>
+              </li>
+            </ul>
           </div>
         </div>
       </section></ng-container

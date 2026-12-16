@@ -1,5 +1,5 @@
 package pe.edu.gui.dto;
-import jakarta.validation.constraints.*;
+import javax.validation.constraints.*;
 import java.util.List;
 import java.util.UUID;
 /** Una solicitud por lote, sin compartir la identidad ni el historial de sus unidades. */

@@ -1,0 +1,72 @@
+-- DEFINICIÓN PUBLICADA EN GUI_BP DESPUÉS DE LA MIGRACIÓN 47. Archivo documental.
+/*
+ PROCEDIMIENTO : INV.CON_MOVIMIENTO
+ PROPÓSITO : CONSULTAS U OPERACIONES EXCLUSIVAS DE LA ENTIDAD
+ CONVENCIÓN : @LITIPSQL local; LI entero, LS texto, LN decimal, LD fecha, LB bit, LX XML.
+ SEGURIDAD : conserva permisos, alcance por ubicación, bloqueos, transacciones y auditoría.
+ CONTRATO : conserva alias de resultado y tipos JDBC. No modifica políticas contables.
+*/
+CREATE PROCEDURE INV.CON_MOVIMIENTO
+    @LITIPSQL        INT,
+    @LIUSUARI        INT=NULL,
+    @LIOFFSET        INT=0,
+    @LITOMAR         INT=11
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @LITIPSQL IS NULL
+       OR @LITIPSQL NOT IN (1)
+        THROW 51002, N'Tipo de operación no válido.', 1;
+    -- 1: LISTADO AUTORIZADO DE LA ENTIDAD
+    IF @LITIPSQL = 1
+        BEGIN
+            IF @LIUSUARI IS NULL
+               OR @LIUSUARI <= 0
+                THROW 51003, N'Sesión no válida.', 1;
+            IF SEC.fnTienePermiso(@LIUSUARI, 401) = 0
+                THROW 51003, N'No tiene permiso para consultar este módulo.', 1;
+            SELECT   m.ID_MOVIMIENTO AS id,
+                     CAST (CASE WHEN m.ID_TIPO_MOVIMIENTO IN (4, 7) THEN 1 ELSE 0 END AS BIT) AS definitive,
+                     m.ID_ACTIVO AS assetId,
+                     a.CODIGO_PATRIMONIAL AS code,
+                     COALESCE (a.NOMBRE_PRODUCTO, i.DESCRIPCION) AS name,
+                     t.DESCRIPCION AS type,
+                     o.NOMBRE AS origin,
+                     d.NOMBRE AS destination,
+                     te.NOMBRE AS institution,
+                     s.NOMBRE AS requestedBy,
+                     e.DESCRIPCION AS status,
+                     m.ESTADO_REGISTRO AS stateId,
+                     m.FECHA AS date,
+                     m.MOTIVO AS reason
+            FROM     INV.MOVIMIENTO AS m
+                     INNER JOIN
+                     INV.ACTIVO AS a
+                     ON a.ID_ACTIVO = m.ID_ACTIVO
+                     INNER JOIN
+                     INV.ITEM AS i
+                     ON i.ID_ITEM = a.ID_ITEM
+                     INNER JOIN
+                     INV.TIPO_MOVIMIENTO AS t
+                     ON t.ID_TIPO_MOVIMIENTO = m.ID_TIPO_MOVIMIENTO
+                     LEFT OUTER JOIN
+                     INV.UBICACION AS o
+                     ON o.ID_UBICACION = m.ID_UBICACION_ORIGEN
+                     LEFT OUTER JOIN
+                     INV.UBICACION AS d
+                     ON d.ID_UBICACION = m.ID_UBICACION_DESTINO
+                     LEFT OUTER JOIN
+                     INV.TERCERO AS te
+                     ON te.ID_TERCERO = m.ID_TERCERO
+                     INNER JOIN
+                     SEC.USUARIO AS s
+                     ON s.ID_USUARIO = m.ID_USUARIO_SOLICITA
+                     INNER JOIN
+                     SYST.ESTADO_REGISTROS AS e
+                     ON e.ESTADO_REGISTRO = m.ESTADO_REGISTRO
+            WHERE    SEC.fnPuedeActivo(@LIUSUARI, m.ID_ACTIVO) = 1
+            ORDER BY m.ID_MOVIMIENTO DESC
+            OFFSET @LIOFFSET ROWS FETCH NEXT @LITOMAR ROWS ONLY;
+            RETURN;
+        END
+END

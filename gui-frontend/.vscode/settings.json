@@ -1,0 +1,7 @@
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.encoding": "utf8",
+  "terminal.integrated.env.windows": {
+    "PATH": "${workspaceFolder}\\..\\.runtime\\node16;${env:PATH}"
+  }
+}

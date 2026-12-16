@@ -1,10 +1,13 @@
 import { ProductPhotosComponent } from './product-photos/product-photos.component';
+import { PaginationComponent } from './pagination/pagination.component';
+import { NotificationsModule } from './notifications/notifications.module';
 import { ProductThumbnailComponent } from './product-photos/product-thumbnail.component';
 import { EgresoDetalleComponent } from './egreso-detalle/egreso-detalle.component';
 import { IntakeDeleteComponent } from './intake-delete/intake-delete.component';
 import { LocationCreateComponent } from './location-create/location-create.component';
 import { AssetNameComponent } from './asset-name/asset-name.component';
 import { QrSelectorComponent } from './qr-selector/qr-selector.component';
+import { FieldValidationDirective } from './field-validation.directive';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -30,6 +33,8 @@ import { ListadoComponent } from './listado/listado.component';
 import { QrRouteComponent } from './qr-route/qr-route.component';
 @NgModule({
   declarations: [
+    PaginationComponent,
+    FieldValidationDirective,
     ProductPhotosComponent,
     ProductThumbnailComponent,
     EgresoDetalleComponent,
@@ -55,8 +60,18 @@ import { QrRouteComponent } from './qr-route/qr-route.component';
     ListadoComponent,
     QrRouteComponent,
   ],
-  imports: [CommonModule, FormsModule, RouterModule, DropdownModule, LoadingModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterModule,
+    DropdownModule,
+    LoadingModule,
+    NotificationsModule,
+  ],
   exports: [
+    PaginationComponent,
+    NotificationsModule,
+    FieldValidationDirective,
     ProductPhotosComponent,
     ProductThumbnailComponent,
     EgresoDetalleComponent,

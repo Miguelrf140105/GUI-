@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { NotificationsModule } from '../compartido/notifications/notifications.module';
+import { NotificationService } from '../compartido/notifications/notification.service';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
@@ -103,17 +105,18 @@ describe('Recuperación: formulario renderizado', () => {
     const api = jasmine.createSpyObj('api', ['get', 'post']);
     api.get.and.returnValue(of({ available }));
     await TestBed.configureTestingModule({
-      imports: [CommonModule, FormsModule, RouterTestingModule],
+      imports: [CommonModule, FormsModule, RouterTestingModule, NotificationsModule],
       declarations: [PasswordRecoveryComponent],
       providers: [{ provide: ApiService, useValue: api }],
     }).compileComponents();
+    const notifications = spyOn(TestBed.inject(NotificationService), 'show').and.callThrough();
     const fixture = TestBed.createComponent(PasswordRecoveryComponent);
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    return { api, fixture, el: fixture.nativeElement as HTMLElement };
+    return { api, fixture, el: fixture.nativeElement as HTMLElement, notifications };
   }
   it('mantiene el envío deshabilitado hasta introducir un correo válido', async () => {
     const { fixture, el } = await render(true);
@@ -128,9 +131,9 @@ describe('Recuperación: formulario renderizado', () => {
     expect(button.disabled).toBeFalse();
   });
   it('no presenta formularios ni promete envíos cuando falta el remitente', async () => {
-    const { el } = await render(false);
+    const { el, notifications } = await render(false);
     expect(el.querySelector('form')).toBeNull();
-    expect(el.textContent).toContain('no está disponible');
+    expect(notifications).toHaveBeenCalledWith(jasmine.stringMatching(/por correo/), 'warning');
     expect(el.querySelector('a')?.getAttribute('href')).toBe('/login');
   });
 });

@@ -13,6 +13,8 @@ interface Step {
   templateUrl: './location-picker.component.html',
   styles: [
     ':host{display:block;width:100%}.location-levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.location-path{display:block;margin-top:8px;color:var(--text-muted,#58716b)}',
+    // Cada nivel conserva su selector y su validación; en móvil se apilan sin ancho mínimo fijo.
+    '@media(max-width:600px){.location-levels{grid-template-columns:minmax(0,1fr)}.location-path{font-size:12px;line-height:1.5;overflow-wrap:anywhere}}',
   ],
   providers: [
     {

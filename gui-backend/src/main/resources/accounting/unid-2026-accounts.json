@@ -1,0 +1,135 @@
+{
+  "sourceFile": "CONTROL DE ACTIVOS Y DEPRECIACION DE  AL 31-12-2026-UNID.xlsx",
+  "sourceSheet": "CONTROL ACTIVO DETECTA IMAGENES",
+  "sourceSha256": "e03777fa9e53e808396f2c7e179c48a6a597fc2431db0a401a411987fb697210",
+  "accounts": [
+    {
+      "accountCode": "331111",
+      "name": "COSTO TERRENOS",
+      "kind": "ACTIVO",
+      "sourceRange": "A145:B145",
+      "note": null
+    },
+    {
+      "accountCode": "332111",
+      "name": "COSTO DE ADQUISICION O CONSTRUCCION",
+      "kind": "ACTIVO",
+      "sourceRange": "A146:B146",
+      "note": null
+    },
+    {
+      "accountCode": "333111",
+      "name": "COSTO DE ADQUISICION O CONSTRUCCION",
+      "kind": "ACTIVO",
+      "sourceRange": "A147:B147",
+      "note": null
+    },
+    {
+      "accountCode": "334111",
+      "name": "COSTO VEHICULOS MOTORIZADOS",
+      "kind": "ACTIVO",
+      "sourceRange": "A148:B148",
+      "note": null
+    },
+    {
+      "accountCode": "335111",
+      "name": "COSTO MUEBLES",
+      "kind": "ACTIVO",
+      "sourceRange": "A149:B149",
+      "note": null
+    },
+    {
+      "accountCode": "336111",
+      "name": "COSTO EQUIPO COMPUTO",
+      "kind": "ACTIVO",
+      "sourceRange": "A150:B150",
+      "note": null
+    },
+    {
+      "accountCode": "336211",
+      "name": "COSTO EQUIPO DE COMUNICACION",
+      "kind": "ACTIVO",
+      "sourceRange": "A151:B151",
+      "note": null
+    },
+    {
+      "accountCode": "336401",
+      "name": "EQUIPOS DE SALUD",
+      "kind": "ACTIVO",
+      "sourceRange": "A152:B152",
+      "note": null
+    },
+    {
+      "accountCode": "336911",
+      "name": "COSTO OTROS EQUIPOS",
+      "kind": "ACTIVO",
+      "sourceRange": "A153:B153",
+      "note": null
+    },
+    {
+      "accountCode": "339201",
+      "name": "CONSTRUCCIONES EN CURSO",
+      "kind": "ACTIVO",
+      "sourceRange": "A154:B154",
+      "note": "En D125 figura como ACTIVOS POR RECIBIR; no se infiere tratamiento ni tasa."
+    },
+    {
+      "accountCode": "341211",
+      "name": "LICENCIAS DE PROGRAMAS",
+      "kind": "INTANGIBLE",
+      "sourceRange": "A155:B155",
+      "note": "Amortización de software: O139:O141 indica 25%. Los encabezados se refieren a 2024 y AB139:AB141 reconoce el costo completo; no se activa una regla de depreciación ni se infiere vida útil.",
+      "referenceAnnualRate": 25,
+      "rateSourceRange": "O139:O141"
+    },
+    {
+      "accountCode": "371201",
+      "name": "ACTIVO DIFERIDO",
+      "kind": "OTRA",
+      "sourceRange": "A156:B156",
+      "note": null
+    },
+    {
+      "accountCode": "382901",
+      "name": "CREDITO FISCAL",
+      "kind": "OTRA",
+      "sourceRange": "A157:B157",
+      "note": null
+    },
+    {
+      "accountCode": "391311",
+      "name": "DEPRECIACION EDIFICACIONES COSTO",
+      "kind": "DEPRECIACION",
+      "sourceRange": "A158:B158",
+      "note": null
+    },
+    {
+      "accountCode": "391321",
+      "name": "DEPRECIACION MAQUINARIAS Y EQUIPOS EXPLOTACION - C",
+      "kind": "DEPRECIACION",
+      "sourceRange": "A159:B159",
+      "note": null
+    },
+    {
+      "accountCode": "391331",
+      "name": "DEPRECIACION EQUIPO DE TRANSPORTE - COSTO",
+      "kind": "DEPRECIACION",
+      "sourceRange": "A160:B160",
+      "note": null
+    },
+    {
+      "accountCode": "391341",
+      "name": "DEPRECIACION MUEBLES Y ENSERES - COSTO",
+      "kind": "DEPRECIACION",
+      "sourceRange": "A161:B161",
+      "note": null
+    },
+    {
+      "accountCode": "391351",
+      "name": "DEPRECIACION EQUIPOS DIVERSOS - COSTO",
+      "kind": "DEPRECIACION",
+      "sourceRange": "A162:B162",
+      "note": null
+    }
+  ]
+}

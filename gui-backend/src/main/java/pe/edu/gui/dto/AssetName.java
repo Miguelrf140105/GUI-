@@ -1,8 +1,8 @@
 package pe.edu.gui.dto;
 
 import com.fasterxml.jackson.annotation.JsonAnySetter;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Size;
 
 /** Contrato cerrado: ningún identificador ni otro atributo es editable. */
 public record AssetName(

@@ -1,3 +1,4 @@
+import { createUuid } from '../uuid';
 /** Reglas de presentación del formulario. Los permisos y las reglas de negocio se validan en el backend. */
 export type ProductLine = {
   key: string;
@@ -7,6 +8,9 @@ export type ProductLine = {
   brand: string;
   model: string;
   quantity: number | '';
+  unitPrice: number | '';
+  accountingCategoryId: number | '';
+  availableForUseDate: string;
   serialList: string;
   specifications: Record<string, string | number | null>;
 };
@@ -19,13 +23,16 @@ export function localDate(date = new Date()): string {
 
 export function blankLine(): ProductLine {
   return {
-    key: crypto.randomUUID(),
+    key: createUuid(),
     familyId: '',
     productId: '',
     name: '',
     brand: '',
     model: '',
     quantity: 1,
+    unitPrice: '',
+    accountingCategoryId: '',
+    availableForUseDate: '',
     serialList: '',
     specifications: {},
   };
@@ -51,6 +58,16 @@ export function validateLines(lines: ProductLine[]): void {
       Number(line.quantity) > 1000
     )
       throw Error(`${product}: indica entre 1 y 1000 unidades enteras.`);
+    if (
+      line.unitPrice === '' ||
+      !Number.isFinite(line.unitPrice) ||
+      Number(line.unitPrice) < 0 ||
+      Number(line.unitPrice) > 999999999999.99 ||
+      !/^\d+(\.\d{1,2})?$/.test(String(line.unitPrice))
+    )
+      throw Error(`${product}: indica el precio unitario en soles, con hasta dos decimales.`);
+    if (!Number.isInteger(line.accountingCategoryId) || Number(line.accountingCategoryId) < 1)
+      throw Error(`${product}: selecciona una categoría contable.`);
     if (line.productId) {
       if (models.has(line.productId))
         throw Error('Agrupa las unidades del mismo modelo en una sola línea.');

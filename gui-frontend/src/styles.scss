@@ -24,6 +24,9 @@
   --line: #e6ebe5;
   --primary: #177b6e;
   --sidebar: #102f32;
+  --locked-background: #f1f2f4;
+  --locked-border: #d4d7dc;
+  --locked-text: #59616d;
 }
 * {
   box-sizing: border-box;
@@ -980,22 +983,6 @@ tbody tr:hover {
 .location-delete-warning {
   padding: 12px 14px;
   border-radius: 8px;
-}
-.toast {
-  position: fixed;
-  right: 30px;
-  bottom: 25px;
-  z-index: 100;
-  background: #214e3d;
-  color: #ecf6e9;
-  box-shadow: 0 8px 28px #123e2825;
-  padding: 16px 20px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  border-radius: 8px;
-  font-size: 12px;
-  max-width: calc(100vw - 35px);
 }
 /* Sesión */
 .login-page {
@@ -2206,11 +2193,6 @@ tbody tr:hover {
   .files-panel {
     padding: 18px;
   }
-  .toast {
-    right: 17px;
-    bottom: 15px;
-    font-size: 11px;
-  }
   .panel-heading .legend {
     font-size: 8px;
   }
@@ -2286,10 +2268,6 @@ tbody tr:hover {
   line-height: 1.7;
   color: var(--muted);
   margin: 10px 0 16px;
-}
-.inventory-registration input[readonly] {
-  background: #f0f4ee;
-  color: #536c60;
 }
 .registration-line {
   border: 1px solid var(--border, #dfe7df);
@@ -2503,13 +2481,6 @@ gui-qr {
   margin-top: 16px;
 }
 
-.registration-error {
-  flex: 0 0 auto;
-  margin: 12px 24px 0;
-  max-height: 120px;
-  overflow-y: auto;
-}
-
 /* Búsqueda por columna del inventario. */
 .table-panel th .column-search {
   display: block;
@@ -2695,11 +2666,6 @@ app-egresos {
   outline: 3px solid #287d69;
   outline-offset: 3px;
 }
-:is(.icon-button, .row-actions > button):disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  background: transparent;
-}
 .tree-actions {
   margin-left: 8px;
   flex-shrink: 0;
@@ -2741,4 +2707,50 @@ app-egresos {
     margin-left: 0;
     justify-content: flex-end;
   }
+}
+
+@import './styles/ui-refinement';
+@import './styles/mobile';
+
+/* Un solo tratamiento visual para datos protegidos y controles bloqueados en todos los módulos.
+   Las prioridades evitan que los temas de botones, hover o PrimeNG recuperen el color activo.
+   Solo cambia la presentación: readonly permite seleccionar/copiar y disabled conserva su bloqueo nativo. */
+.gui-readonly,
+input[readonly],
+textarea[readonly],
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled,
+button[aria-disabled='true'],
+.p-dropdown.p-disabled {
+  background: var(--locked-background) !important;
+  border-color: var(--locked-border) !important;
+  color: var(--locked-text) !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+input[readonly],
+textarea[readonly] {
+  cursor: default;
+}
+input:disabled,
+select:disabled,
+textarea:disabled,
+button:disabled,
+button[aria-disabled='true'],
+.p-dropdown.p-disabled {
+  cursor: not-allowed;
+  -webkit-text-fill-color: var(--locked-text);
+  accent-color: var(--locked-text);
+}
+button:disabled,
+button[aria-disabled='true'] {
+  filter: grayscale(1);
+}
+button:disabled *,
+button[aria-disabled='true'] *,
+.p-dropdown.p-disabled .p-dropdown-label,
+.p-dropdown.p-disabled .p-dropdown-trigger {
+  color: inherit !important;
 }

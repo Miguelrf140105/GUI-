@@ -1,0 +1,97 @@
+{
+  "1": [
+    201,
+    "SEDE",
+    "Sede"
+  ],
+  "3": [
+    203,
+    "PISO",
+    "Piso"
+  ],
+  "4": [
+    204,
+    "LAB",
+    "Laboratorio"
+  ],
+  "5": [
+    205,
+    "ALMACEN",
+    "Almacén"
+  ],
+  "6": [
+    206,
+    "AULA",
+    "Aula"
+  ],
+  "7": [
+    207,
+    "OFICINA",
+    "Oficina"
+  ],
+  "8": [
+    null,
+    "SALA",
+    "Sala"
+  ],
+  "9": [
+    null,
+    "SSHH",
+    "Servicios higiénicos"
+  ],
+  "10": [
+    null,
+    "CIRCULACION",
+    "Circulación"
+  ],
+  "11": [
+    null,
+    "ESCALERA",
+    "Escalera"
+  ],
+  "12": [
+    null,
+    "ASCENSOR",
+    "Ascensor"
+  ],
+  "13": [
+    null,
+    "PATIO",
+    "Patio"
+  ],
+  "14": [
+    null,
+    "TECNICO",
+    "Ambiente técnico"
+  ],
+  "15": [
+    null,
+    "CAFETERIA",
+    "Cafetería"
+  ],
+  "16": [
+    null,
+    "COCINA",
+    "Cocina"
+  ],
+  "17": [
+    null,
+    "AUDITORIO",
+    "Auditorio"
+  ],
+  "18": [
+    null,
+    "BIBLIOTECA",
+    "Biblioteca / hemeroteca"
+  ],
+  "19": [
+    null,
+    "SALUD",
+    "Servicio de salud"
+  ],
+  "20": [
+    null,
+    "DEPORTIVO",
+    "Ambiente deportivo"
+  ]
+}

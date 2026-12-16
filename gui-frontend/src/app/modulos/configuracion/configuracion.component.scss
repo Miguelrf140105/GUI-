@@ -1,0 +1,23 @@
+:host {
+  display: contents;
+}
+.accounting-panel {
+  padding: 24px;
+  margin: 24px 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  display: grid;
+  gap: 16px;
+}
+.accounting-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.accounting-heading p {
+  margin-top: 8px;
+  color: var(--muted);
+}

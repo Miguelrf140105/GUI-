@@ -27,12 +27,12 @@ public class RolDAO extends BaseDAO implements IRolDAO {
      */
     @Override
     public ResultadoRegistro guardar(int actor, Requests.Role dto) {
-        return guardar(actor, 1002, dto);
+        return guardar(actor, "EXEC SEC.SQL_ROL @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 1, dto);
     }
 
     /** Consulta los permisos asignados al rol solicitado. */
     @Override
     public List<Map<String, Object>> permisos(int actor, int id) {
-        return sql.query("EXEC SEC.sp_RolPermisos ?,?", actor, id);
+        return sql.query("EXEC SEC.CON_ROL @LITIPSQL=1,@LIUSUARI=?,@LIROL=?", actor, id);
     }
 }

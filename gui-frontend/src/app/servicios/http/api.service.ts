@@ -3,12 +3,13 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 import { catchError, switchMap, tap } from 'rxjs/operators';
 import { environment } from '../../../environments/environment';
+import { NotificationService } from '../../compartido/notifications/notification.service';
 
 /** Transporte único: cookies de sesión y CSRF; el navegador nunca conoce SQL Server. */
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private csrf?: { token: string; headerName: string };
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient, private notifications: NotificationService) {}
   resetCsrf(): void {
     this.csrf = undefined;
   }
@@ -34,10 +35,10 @@ export class ApiService {
           headers: new HttpHeaders({ [token.headerName]: token.token }),
         })
       ),
-      catchError((error) => this.failure(error))
+      catchError((error) => this.failure(error, true))
     );
   }
-  private failure(error: any): Observable<never> {
+  private failure(error: any, notify = false): Observable<never> {
     if (error.status === 401 || error.status === 403) this.resetCsrf();
     const message =
       error.status === 401
@@ -49,8 +50,9 @@ export class ApiService {
         : error.error?.detail ||
           error.error?.message ||
           (error.status === 0
-            ? 'No se pudo conectar. Inicia GUI Local desde IntelliJ.'
+            ? 'No se pudo conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.'
             : 'No se pudo completar la solicitud.');
+    if (notify) this.notifications.show(message, 'error');
     return throwError(() => new Error(message));
   }
 }

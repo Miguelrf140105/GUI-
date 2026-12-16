@@ -24,6 +24,7 @@ public class MantenimientoDAO extends BaseDAO implements IMantenimientoDAO {
      */
     @Override
     public ResultadoRegistro programar(int actor, Requests.Maintenance dto) {
-        return guardar(actor, 602, dto);
+        return guardar(
+                actor, "EXEC INV.SQL_MANTENIMIENTO @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 1, dto);
     }
 }

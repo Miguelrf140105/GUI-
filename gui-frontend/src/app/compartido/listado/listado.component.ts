@@ -20,8 +20,9 @@ import { createExcelWorkbook } from './excel-export';
 })
 export class ListadoComponent implements OnInit, OnDestroy {
   @Input() moduleId = 30;
-  result: Page = { rows: [], page: 0, size: 50, hasMore: false };
+  result: Page = { rows: [], page: 0, size: 10, hasMore: false };
   locationTree: Row[] = [];
+  parameterGroups: Row[] = [];
   index = 0;
   query = '';
   filter = '';
@@ -29,6 +30,8 @@ export class ListadoComponent implements OnInit, OnDestroy {
   dateFrom = '';
   dateTo = '';
   columnQueries: Record<string, string> = {};
+  /** Solo controla la presentación móvil; conserva los filtros y los datos cargados. */
+  inventoryFiltersOpen = false;
   get hasColumnFilters(): boolean {
     return Object.values(this.columnQueries).some((value) => value.trim());
   }
@@ -66,6 +69,11 @@ export class ListadoComponent implements OnInit, OnDestroy {
     else this.selected = row;
   }
   qrSelectorOpen = false;
+  /** Reutiliza el formulario y las etapas reales, sin cambiar ubicación desde el editor de datos. */
+  editMovement(asset: Row): void {
+    if (!this.auth.can(402) || this.modalBusy) return;
+    this.modal = { kind: 'movement', asset };
+  }
   printAssets: Row[] = [];
   assetDelete: Row | null = null;
   assetDeleteBusy = false;
@@ -225,8 +233,7 @@ export class ListadoComponent implements OnInit, OnDestroy {
           ((!this.egressType || String(row.typeId) === this.egressType) &&
             (!this.dateFrom || String(row.date).slice(0, 10) >= this.dateFrom) &&
             (!this.dateTo || String(row.date).slice(0, 10) <= this.dateTo))) &&
-        (!this.filter ||
-          String(this.moduleId === 110 ? row.groupId : row.stateId) === this.filter) &&
+        (this.moduleId === 110 || !this.filter || String(row.stateId) === this.filter) &&
         (this.moduleId !== 30 ||
           this.columns.every((column) =>
             this.searchable(row[column.key]).includes(
@@ -237,27 +244,48 @@ export class ListadoComponent implements OnInit, OnDestroy {
   }
   get filters(): any[] {
     return this.moduleId === 110
-      ? [
-          { id: 1, name: 'Categorías' },
-          { id: 2, name: 'Tipos de espacio' },
-          { id: 3, name: 'Documentos' },
-        ]
+      ? this.parameterGroups.map((group) => ({
+          id: group.code,
+          name: group.code + ' · ' + group.name,
+        }))
       : Array.from(new Map(this.result.rows.map((row) => [row.stateId, row.status])).entries()).map(
           ([id, name]) => ({ id, name })
         );
+  }
+  /** Valores homogéneos conservan el contrato del filtro al usar el selector compartido. */
+  get filterOptions(): { id: string; name: string }[] {
+    return [
+      { id: '', name: this.moduleId === 110 ? 'Todos los grupos' : 'Todos los estados' },
+      ...this.filters.map((item) => ({ id: String(item.id), name: item.name })),
+    ];
+  }
+  async filterChanged(code: string): Promise<void> {
+    this.filter = code ?? '';
+    if (this.moduleId === 110) {
+      this.index = 0;
+      await this.load();
+    }
   }
   async load(): Promise<void> {
     const version = ++this.generation;
     this.loading = true;
     this.error = '';
     try {
-      const [result, locations] = await Promise.all([
-        firstValueFrom(this.api.pagina(this.moduleId, this.index)),
+      const [result, locations, groups] = await Promise.all([
+        firstValueFrom(
+          this.moduleId === 110
+            ? this.api.pagina(this.moduleId, this.index, this.filter)
+            : this.api.pagina(this.moduleId, this.index)
+        ),
         this.moduleId === 50 ? firstValueFrom(this.api.arbolUbicaciones()) : Promise.resolve([]),
+        this.moduleId === 110
+          ? firstValueFrom(this.api.gruposConfiguracion())
+          : Promise.resolve([]),
       ]);
       if (version === this.generation) {
         this.result = result;
         this.locationTree = locations;
+        this.parameterGroups = groups;
       }
     } catch (error) {
       if (version === this.generation) this.error = (error as Error).message;
@@ -289,7 +317,7 @@ export class ListadoComponent implements OnInit, OnDestroy {
   get modalTitle(): string {
     if (!this.modal) return '';
     if (this.modal.kind === 'intake-delete') return 'Eliminar ingreso y sus unidades';
-    if (this.modal.kind === 'asset-name') return 'Editar nombre del producto';
+    if (this.modal.kind === 'asset-name') return 'Editar equipo';
     if (this.modal.kind === 'qr') return 'Etiqueta del activo';
     if (this.modal.kind === 'files') return 'Archivos del documento';
     if (this.modal.kind === 'egress-detail') return 'Detalle del egreso';

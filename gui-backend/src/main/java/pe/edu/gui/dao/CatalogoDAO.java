@@ -21,11 +21,12 @@ public class CatalogoDAO extends BaseDAO implements ICatalogoDAO {
     /** Registra un valor de catálogo dentro de su grupo, identificado por ID. */
     @Override
     public ResultadoRegistro guardar(int actor, Requests.Parameter dto) {
-        return guardar(actor, 1102, dto);
+        return guardar(
+                actor, "EXEC SYST.SQL_PARAMETRO @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 1, dto);
     }
 
     @Override
     public ResultadoRegistro guardarFamilia(int actor, Requests.Family dto) {
-        return guardar(actor, 1103, dto);
+        return guardar(actor, "EXEC INV.SQL_FAMILIA @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 1, dto);
     }
 }

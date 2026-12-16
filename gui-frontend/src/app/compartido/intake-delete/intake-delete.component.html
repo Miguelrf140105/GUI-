@@ -1,12 +1,10 @@
 <gui-ingreso-detalle [row]="row" (loaded)="detail = $event">
-  <div class="alert error intake-delete-warning" role="alert">
+  <div class="intake-delete-copy">
     <strong>Se eliminarán este ingreso y todas sus unidades.</strong>
     <p>Revisa la lista antes de confirmar.</p>
   </div>
-  <p *ngIf="blockReason" class="alert error intake-delete-warning" role="alert">
-    {{ blockReason }}
-  </p>
-  <p *ngIf="error" class="alert error intake-delete-warning" role="alert">{{ error }}</p>
+  <ng-container [guiNotify]="blockReason ? blockReason : ''" tone="warning"></ng-container>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
 </gui-ingreso-detalle>
 <div class="modal-footer">
   <button class="button secondary" [disabled]="busy" (click)="cancel.emit()">Cancelar</button>

@@ -1,3 +1,5 @@
+import { validationMessage } from '../validation-message';
+import { createUuid } from '../../models/uuid';
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
 import { NgForm } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -19,7 +21,7 @@ interface Field {
 @Component({
   selector: 'gui-editor',
   templateUrl: './editor.component.html',
-  styles: [':host { display: contents; }'],
+  styleUrls: ['./editor.component.scss'],
 })
 export class EditorComponent implements OnInit {
   @Input() kind = '';
@@ -50,7 +52,7 @@ export class EditorComponent implements OnInit {
   ready = false;
   error = '';
   scopeLocationId: number | null = null;
-  retry = { body: '', key: crypto.randomUUID() };
+  retry = { body: '', key: createUuid() };
   private fieldCache?: {
     kind: string;
     row: Row | undefined;
@@ -345,7 +347,10 @@ export class EditorComponent implements OnInit {
     if (this.busy || !this.ready) return;
     if (ngForm.invalid) {
       ngForm.control.markAllAsTouched();
-      this.error = 'Completa los campos obligatorios.';
+      const invalid = this.fields.find(field => ngForm.controls?.[field.key]?.invalid);
+      this.error = invalid
+        ? validationMessage(ngForm.controls[invalid.key].errors, invalid.label)
+        : 'Revisa los campos señalados antes de guardar.';
       return;
     }
     this.busy = true;
@@ -367,7 +372,7 @@ export class EditorComponent implements OnInit {
         payload.locationId = type?.mode === 2 ? payload.locationId : null;
         payload.institutionId = type?.institutionRequired ? payload.institutionId : null;
         const body = JSON.stringify(payload);
-        if (body !== this.retry.body) this.retry = { body, key: crypto.randomUUID() };
+        if (body !== this.retry.body) this.retry = { body, key: createUuid() };
         payload.idempotencyKey = this.retry.key;
       }
       if (this.kind === 'role') payload.permissionIds = this.form.permissionIds;

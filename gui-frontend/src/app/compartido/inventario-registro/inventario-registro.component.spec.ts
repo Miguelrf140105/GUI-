@@ -6,10 +6,14 @@ import { InventarioService } from '../../servicios/inventario/inventario.service
 import { CatalogosService } from '../../servicios/compartido/catalogos.service';
 import { Subject, of } from 'rxjs';
 import { InventarioRegistroComponent } from './inventario-registro.component';
+import { NotificationService } from '../notifications/notification.service';
 
 describe('Botón de registro con formulario real y API simulada', () => {
   async function render(valid: boolean, failure = false) {
-    const inventory = jasmine.createSpyObj('inventario', ['registrar']);
+    const inventory = jasmine.createSpyObj('inventario', ['registrar', 'politicas']);
+    inventory.politicas.and.returnValue(
+      of([{ categoryId: 3, name: 'Maquinaria', accountCode: '333111', annualRate: 10 }])
+    );
     const response = new Subject<any>();
     inventory.registrar.and.returnValue(response);
     const rows: any = {
@@ -28,8 +32,16 @@ describe('Botón de registro con formulario real y API simulada', () => {
       ],
     }).compileComponents();
     const fixture = TestBed.createComponent(InventarioRegistroComponent);
+    const notifications = spyOn(TestBed.inject(NotificationService), 'show').and.callThrough();
     const c = fixture.componentInstance;
-    c.lines[0] = { ...c.lines[0], familyId: 1, name: 'Microscopio electrónico', quantity: 24 };
+    c.lines[0] = {
+      ...c.lines[0],
+      familyId: 1,
+      name: 'Microscopio electrónico',
+      quantity: 24,
+      unitPrice: 1500,
+      accountingCategoryId: 3,
+    };
     if (valid) Object.assign(c.header, { typeId: 4, institutionId: 2, locationId: 3 });
     fixture.detectChanges();
     await fixture.whenStable();
@@ -44,31 +56,38 @@ describe('Botón de registro con formulario real y API simulada', () => {
       await fixture.whenStable();
       fixture.detectChanges();
     }
-    return { fixture, inventory, saved };
+    return { fixture, inventory, saved, notifications };
   }
   it('muestra los campos pendientes fuera del área desplazable sin enviar el lote', async () => {
-    const { fixture, inventory } = await render(false);
+    const { fixture, inventory, notifications } = await render(false);
     expect(inventory.registrar).not.toHaveBeenCalled();
-    const alert = fixture.nativeElement.querySelector('[role=alert]');
-    expect(alert.textContent).toContain('obligatorios');
-    expect(alert.closest('.registration-body')).toBeNull();
+    expect(notifications).toHaveBeenCalledWith(
+      jasmine.stringMatching(/obligatorio/),
+      jasmine.any(String)
+    );
+    expect(fixture.nativeElement.querySelector('[role=alert]')).toBeNull();
   });
   it('envía las 24 unidades y comunica el guardado al inventario', async () => {
     const { inventory, saved } = await render(true);
     expect(inventory.registrar).toHaveBeenCalledWith(
       jasmine.objectContaining({
-        lines: [jasmine.objectContaining({ quantity: 24, name: 'Microscopio electrónico' })],
+        lines: [
+          jasmine.objectContaining({
+            quantity: 24,
+            name: 'Microscopio electrónico',
+            unitPrice: 1500,
+            accountingCategoryId: 3,
+          }),
+        ],
       })
     );
     expect(saved).toHaveBeenCalledWith([{ id: 99 }]);
   });
   it('conserva el lote y permite reintentar cuando falla la API', async () => {
-    const { fixture, saved } = await render(true, true);
+    const { fixture, saved, notifications } = await render(true, true);
     expect(saved).not.toHaveBeenCalled();
     expect(fixture.componentInstance.lines[0].quantity).toBe(24);
-    expect(fixture.nativeElement.querySelector('[role=alert]').textContent).toContain(
-      'No se pudo guardar'
-    );
+    expect(notifications).toHaveBeenCalledWith('No se pudo guardar el lote.', 'error');
     expect(fixture.nativeElement.querySelector('button[type=submit]').disabled).toBeFalse();
   });
 });
@@ -76,6 +95,7 @@ describe('Recepción Angular por RUC', () => {
   function setup() {
     const responses: Subject<any>[] = [];
     const inventory: any = {
+      politicas: () => of([]),
       proveedor: jasmine.createSpy('proveedor').and.callFake(() => {
         const result = new Subject<any>();
         responses.push(result);
@@ -164,6 +184,8 @@ describe('Características y comprobantes de recepción', () => {
       ...component.lines[0],
       familyId: 1,
       name: 'Equipo',
+      unitPrice: 100,
+      accountingCategoryId: 3,
       specifications: { 2: 0 },
     };
     expect(component.finish(component.lines[0])).toBeTrue();

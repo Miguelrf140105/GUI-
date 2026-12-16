@@ -1,0 +1,17 @@
+<aside class="notification-stack" aria-label="Notificaciones">
+  <section
+    *ngFor="let item of notifications.messages$ | async; trackBy: track"
+    class="notification"
+    [class]="'notification notification--' + item.tone"
+    [attr.role]="item.tone === 'error' ? 'alert' : 'status'"
+    aria-atomic="true"
+  >
+    <span class="notification-icon" aria-hidden="true">{{
+      item.tone === 'success' ? '✓' : item.tone === 'info' ? 'i' : '!'
+    }}</span>
+    <p>{{ item.message }}</p>
+    <button type="button" aria-label="Cerrar notificación" (click)="notifications.dismiss(item.id)">
+      ×
+    </button>
+  </section>
+</aside>

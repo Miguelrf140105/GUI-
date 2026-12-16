@@ -21,6 +21,9 @@ public class InventarioDAO implements IInventarioDAO {
 
     @Override
     public List<Map<String, Object>> registrar(int actor, RegistroInventario dto) {
-        return sql.query("EXEC INV.sp_InventarioRegistrar ?,?", actor, XmlPayload.of(dto));
+        return sql.query(
+                "EXEC INV.SQL_INVENTARIO @LITIPSQL=1,@LIUSUARI=?,@LXDATOSX=?",
+                actor,
+                XmlPayload.of(dto));
     }
 }

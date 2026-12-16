@@ -12,6 +12,8 @@ const line = (patch: Partial<ProductLine> = {}): ProductLine => ({
   ...blankLine(),
   familyId: 1,
   name: 'Laptop Lenovo',
+  unitPrice: 1000,
+  accountingCategoryId: 5,
   ...patch,
 });
 
@@ -63,9 +65,14 @@ describe('Formulario de inventario', () => {
     expect(() => validateLines([line({ quantity: 600 }), line({ quantity: 500 })])).toThrowError(
       /1000/
     ));
-  it('admite el registro sin datos monetarios', () => {
-    expect('unitPrice' in blankLine()).toBeFalse();
-    expect(() => validateLines([line({ quantity: 24 })])).not.toThrow();
+  it('distingue precio desconocido de cero explícito', () => {
+    expect(() => validateLines([line({ unitPrice: '' })])).toThrowError(/precio/);
+    expect(() => validateLines([line({ unitPrice: 0 })])).not.toThrow();
+  });
+  it('rechaza precios negativos, fracciones de céntimo y categoría contable ausente', () => {
+    expect(() => validateLines([line({ unitPrice: -1 })])).toThrowError(/precio/);
+    expect(() => validateLines([line({ unitPrice: 1.001 })])).toThrowError(/precio/);
+    expect(() => validateLines([line({ accountingCategoryId: '' })])).toThrowError(/contable/);
   });
   it('usa la fecha local del equipo', () =>
     expect(localDate(new Date(2026, 9, 22, 23, 30))).toBe('2026-10-22'));

@@ -1,3 +1,5 @@
+import { validationMessage } from '../validation-message';
+import { createUuid } from '../../models/uuid';
 import {
   Component,
   Output,
@@ -53,6 +55,8 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
     address: '',
     stateId: 1,
   };
+  accountingPolicies: Row[] = [];
+  policyError = '';
   lines: ProductLine[] = [blankLine()];
   modelPickerLineKey: string | null = null;
   modelChoices: Row[] = [];
@@ -81,7 +85,7 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
   providerSearchError = '';
   busy = false;
   error = '';
-  private retry = { body: '', key: crypto.randomUUID() };
+  private retry = { body: '', key: createUuid() };
   private documentSearch = new Subject<string>();
   private searchSubscription?: Subscription;
   providerFields = [
@@ -99,6 +103,10 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
     private catalogos: CatalogosService
   ) {}
   ngOnInit(): void {
+    this.inventory.politicas().subscribe({
+      next: (policies) => (this.accountingPolicies = policies),
+      error: (error) => (this.policyError = error.message),
+    });
     this.newProvider = this.auth.can(1302) && !this.app.options('institutions').length;
     this.searchSubscription = this.documentSearch
       .pipe(
@@ -244,7 +252,7 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
   addDocument(): void {
     if (this.documents.length < 50)
       this.documents.push({
-        key: crypto.randomUUID(),
+        key: createUuid(),
         typeId: null,
         number: '',
         date: localDate(),
@@ -348,7 +356,23 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
           );
           field?.focus();
         });
-        throw Error('Completa los campos obligatorios marcados.');
+        const invalidEntry = Object.entries(form.controls).find(([, control]) => control.invalid);
+        throw Error(
+          invalidEntry
+            ? validationMessage(
+                invalidEntry[1].errors,
+                (
+                  {
+                    typeId: 'Procedencia',
+                    institutionId: 'Institución',
+                    date: 'Fecha',
+                    locationId: 'Ubicación',
+                    responsibleId: 'Responsable',
+                  } as Record<string, string>
+                )[invalidEntry[0]] || 'Este campo'
+              )
+            : 'Revisa los campos señalados antes de registrar los bienes.'
+        );
       }
       this.busy = true;
       this.busyChange.emit(true);
@@ -369,6 +393,9 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
           brand: line.productId ? null : line.brand.trim(),
           model: line.productId ? null : line.model.trim(),
           quantity: Number(line.quantity),
+          unitPrice: Number(line.unitPrice),
+          accountingCategoryId: line.accountingCategoryId,
+          availableForUseDate: line.availableForUseDate || null,
           serials: line.serialList.trim()
             ? line.serialList.split(/\r?\n/).map((value) => value.trim())
             : [],
@@ -381,7 +408,7 @@ export class InventarioRegistroComponent implements OnInit, OnDestroy {
         })),
       };
       const body = JSON.stringify(payload);
-      if (body !== this.retry.body) this.retry = { body, key: crypto.randomUUID() };
+      if (body !== this.retry.body) this.retry = { body, key: createUuid() };
       payload.idempotencyKey = this.retry.key;
       const rows = await firstValueFrom(this.inventory.registrar(payload));
       this.saved.emit(rows);

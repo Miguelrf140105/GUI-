@@ -1,0 +1,43 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "GUI Angular: iniciar",
+      "type": "npm",
+      "script": "start",
+      "options": {
+        "env": { "PATH": "${workspaceFolder}\\..\\.runtime\\node16;${env:PATH}" }
+      },
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": ".*Generating browser application bundles.*",
+          "endsPattern": ".*Compiled successfully\\..*"
+        }
+      }
+    },
+    {
+      "label": "GUI Angular: compilar",
+      "type": "npm",
+      "script": "build",
+      "options": {
+        "env": { "PATH": "${workspaceFolder}\\..\\.runtime\\node16;${env:PATH}" }
+      },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "GUI Angular: pruebas",
+      "type": "npm",
+      "script": "test",
+      "options": {
+        "env": { "PATH": "${workspaceFolder}\\..\\.runtime\\node16;${env:PATH}" }
+      },
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

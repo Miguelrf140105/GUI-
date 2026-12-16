@@ -1,6 +1,6 @@
 package pe.edu.gui.controller;
 
-import jakarta.validation.Valid;
+import javax.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;

@@ -190,7 +190,13 @@ export class LocationCreateComponent implements OnInit, OnChanges {
         (!Number.isInteger(this.floorNumber) || Number(this.floorNumber) < 1))
     ) {
       form.control.markAllAsTouched();
-      this.error = 'Completa el nombre, el tipo de espacio y dónde se creará.';
+      this.error = !this.finalName ? 'El nombre de la ubicación es obligatorio.'
+        : this.finalName.length > 150 ? 'Nombre de la ubicación: máximo 150 caracteres.'
+        : !this.finalType ? 'Selecciona el tipo de espacio.'
+        : this.level !== 'site' && !this.parent ? 'Selecciona dónde se creará la ubicación.'
+        : this.level === 'floor' && (!Number.isInteger(this.floorNumber) || Number(this.floorNumber) < 1)
+          ? 'El número de piso debe ser un entero mayor o igual a 1.'
+          : 'Revisa los campos señalados antes de crear la ubicación.';
       return;
     }
     this.busy = true;

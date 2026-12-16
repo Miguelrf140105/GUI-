@@ -1,0 +1,856 @@
+/* Capa visual compartida. No altera permisos, estados, validaciones ni paginación. */
+:root {
+  --ink: #183f35;
+  --muted: #60756b;
+  --line: #dfe8e2;
+  --primary: #176d59;
+  --surface: #ffffff;
+  --canvas: #f3f6f4;
+  --surface-shadow: 0 4px 20px #123b2706;
+  background: var(--canvas);
+  color: var(--ink);
+}
+body {
+  line-height: 1.5;
+}
+
+/* Permite llegar al contenido usando teclado sin recorrer todo el menú. */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  z-index: 11000;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 4px 20px #102f3226;
+  transform: translateY(-160%);
+}
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid #176d59;
+}
+#main-content {
+  scroll-margin-top: 92px;
+}
+.sidebar-close {
+  display: none;
+}
+.sidebar {
+  background: linear-gradient(165deg, #123c36, #102e31);
+}
+.workspace-label,
+.nav-section {
+  font-size: 10px;
+  letter-spacing: 1.3px;
+  color: #a0bdb2;
+}
+.workspace-label {
+  margin-top: 30px;
+}
+.nav-section {
+  margin-top: 24px;
+}
+.nav-item {
+  min-height: 44px;
+  font-size: 13px;
+  border-radius: 9px;
+  padding: 11px 14px;
+}
+.nav-item:hover {
+  background: #ffffff0c;
+  color: #fff;
+}
+.nav-item.active {
+  background: #2c5b4f;
+  color: #fff;
+}
+.nav-item.active:before {
+  height: 22px;
+}
+.sidebar-bottom {
+  font-size: 11px;
+}
+.sidebar-bottom small,
+.brand small {
+  font-size: 10px;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 76px;
+  background: #fffffff5;
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(12px);
+}
+.topbar-left,
+.topbar-right {
+  font-size: 13px;
+}
+.user-avatar {
+  width: 38px;
+  height: 38px;
+  background: #e9f1e9;
+  color: #315d43;
+}
+.user-info strong {
+  font-size: 12px;
+}
+.user-info small {
+  font-size: 11px;
+  color: var(--muted);
+}
+.secure-label {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+main {
+  padding-top: 30px;
+}
+.page-heading {
+  margin-bottom: 24px;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 1.2px;
+  color: #60796a;
+}
+.page-heading h1 {
+  font-size: clamp(26px, 2.5vw, 34px);
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+.page-heading p {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 680px;
+  line-height: 1.6;
+}
+.heading-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.button {
+  min-height: 44px;
+  padding: 11px 16px;
+  font-size: 13px;
+  border-radius: 9px;
+  font-weight: 600;
+}
+.button.primary {
+  background: #176d59;
+  border-color: #176d59;
+  box-shadow: 0 3px 8px #176d5914;
+}
+.button.primary:hover:not(:disabled) {
+  background: #115543;
+  border-color: #115543;
+}
+.button.secondary {
+  color: #365d4e;
+  border-color: #d4dfd8;
+}
+.button.secondary:hover:not(:disabled) {
+  background: #f0f6f2;
+  border-color: #adc9b8;
+}
+.icon-button,
+.row-actions > button {
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 8px;
+}
+.text-button {
+  font-size: 12px;
+  min-height: 40px;
+  color: #176d59;
+}
+:is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid #19856b;
+  outline-offset: 3px;
+}
+
+/* Lectura cómoda y navegación de diez filas, sin convertir las tablas en tarjetas distintas. */
+.panel,
+.stat-card,
+.accounting-panel {
+  border-color: var(--line);
+  border-radius: 14px;
+  box-shadow: var(--surface-shadow);
+}
+.table-toolbar {
+  padding: 18px 20px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.search-box {
+  width: min(100%, 420px);
+  min-width: 180px;
+  border-color: #d5e0d9;
+  background: #f8faf8;
+  border-radius: 9px;
+}
+.search-box input {
+  min-height: 44px;
+  padding: 11px 0;
+  font-size: 13px;
+}
+.toolbar-right select {
+  font-size: 13px;
+  min-height: 44px;
+  max-width: 240px;
+}
+table {
+  font-size: 13px;
+}
+th {
+  font-size: 12px;
+  font-weight: 650;
+  color: #4e685a;
+  background: #f2f6f2;
+  padding: 14px 16px;
+  letter-spacing: 0;
+}
+
+/* Alineación común para listados, cuentas contables y tablas de detalle.
+   El contenido y los controles conservan sus funciones y sus permisos. */
+table thead th {
+  text-align: center;
+  vertical-align: middle;
+}
+
+table .row-actions {
+  justify-content: center;
+}
+td {
+  color: #375045;
+  padding: 15px 16px;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+tbody tr:nth-child(even) {
+  background: #fbfdfb;
+}
+tbody tr:hover {
+  background: #f0f7f2;
+}
+.table-panel table {
+  min-width: 860px;
+}
+.code {
+  font-size: 12px;
+  color: #245c43;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.product-cell-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.product-cell-content gui-product-thumbnail {
+  flex-shrink: 0;
+  margin-right: 0;
+}
+.product-cell-content > div {
+  min-width: 0;
+}
+.cell-muted {
+  font-size: 12px;
+  color: #697c70;
+}
+.badge {
+  font-size: 11px;
+  font-weight: 550;
+  padding: 5px 9px;
+  border-radius: 6px;
+}
+.badge.green {
+  color: #386a3d;
+  background: #edf6ec;
+  border-color: #d8e9d6;
+}
+.badge.amber {
+  color: #85641e;
+  background: #fbf4e4;
+  border-color: #eee1bc;
+}
+.badge.muted {
+  color: #5f6b62;
+  background: #f0f2f0;
+  border-color: #dce2dc;
+}
+.pagination {
+  padding: 14px 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.page-number {
+  min-width: 34px;
+  padding: 7px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+  color: #305d40;
+}
+.table-panel th .column-search {
+  min-height: 36px;
+  font-size: 12px;
+}
+
+/* Filtros del inventario: cabecera alineada, foco visible y limpieza por columna.
+   Se limita a esta tabla para conservar la presentación de los otros módulos. */
+.table-panel .inventory-table {
+  thead th {
+    padding: 16px 14px 9px;
+    border-bottom: 0;
+    white-space: nowrap;
+    color: #36594b;
+  }
+
+  /* El título Acciones ocupa las dos filas y se centra sobre sus botones. */
+  thead .actions-column {
+    vertical-align: middle;
+    padding: 14px;
+    border-bottom: 1px solid #dfe8e2;
+  }
+
+  .inventory-filter-row td {
+    padding: 0 14px 14px;
+    background: #f2f6f2;
+    border-bottom: 1px solid #dfe8e2;
+    overflow: visible;
+  }
+
+  .inventory-column-filter {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 112px;
+    height: 38px;
+    padding: 0 9px;
+    border: 1px solid #d8e3dc;
+    border-radius: 8px;
+    background: #fff;
+    transition: border-color 150ms, box-shadow 150ms;
+
+    > gui-icon {
+      display: flex;
+      flex: 0 0 14px;
+      width: 14px;
+      height: 14px;
+      color: #81958a;
+
+      svg {
+        width: 14px;
+        height: 14px;
+      }
+    }
+
+    &:hover {
+      border-color: #a9c1b4;
+    }
+
+    &:focus-within {
+      border-color: #176d59;
+      box-shadow: 0 0 0 3px #176d591a;
+    }
+
+    &.has-value {
+      border-color: #8eb9a7;
+      background: #f5fbf7;
+    }
+  }
+
+  .column-search {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    outline: none;
+    background: transparent;
+    box-shadow: none;
+    color: #284d3f;
+    font: inherit;
+    font-size: 12px;
+
+    &::placeholder {
+      color: #7a8d82;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  .column-filter-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 26px;
+    min-width: 26px;
+    min-height: 26px;
+    width: 26px;
+    height: 26px;
+    padding: 5px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #527464;
+    cursor: pointer;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    &:hover {
+      background: #e0eee5;
+      color: #176d59;
+    }
+
+    &:focus-visible {
+      outline: 2px solid #176d59;
+      outline-offset: 1px;
+    }
+  }
+}
+
+/* En pantallas táctiles, el campo y su botón conservan un área cómoda de uso. */
+@media (pointer: coarse) {
+  .table-panel .inventory-table {
+    .inventory-column-filter {
+      height: 46px;
+      padding-right: 0;
+    }
+    .column-filter-clear {
+      flex-basis: 44px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 14px;
+    }
+  }
+}
+.accounting-panel h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+.accounting-panel p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.accounting-panel table {
+  min-width: 960px;
+}
+
+/* La jerarquía del inicio prioriza cifras, contexto y acciones. */
+.dashboard-topline {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.stats-grid {
+  gap: 18px;
+}
+.stat-card {
+  padding: 22px;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.stat-card:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #a7c9b5;
+  box-shadow: 0 7px 22px #123b270b;
+}
+.stat-top > span:first-child {
+  font-size: 13px;
+  color: #55705f;
+  font-weight: 550;
+}
+.stat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+}
+.stat-card > strong {
+  font-size: 38px;
+  font-variant-numeric: tabular-nums;
+  color: #204b39;
+  margin: 14px 0 18px;
+}
+.stat-bottom {
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 13px;
+}
+.panel-heading {
+  padding: 23px 24px 0;
+}
+.panel-heading h2 {
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.panel-heading p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.legend {
+  font-size: 11px;
+  color: var(--muted);
+}
+.donut {
+  width: 158px;
+  height: 158px;
+}
+.donut > div {
+  width: 124px;
+  height: 124px;
+}
+.donut strong {
+  font-size: 32px;
+}
+.donut span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.distribution-legend {
+  gap: 13px;
+  padding: 12px 24px;
+}
+.distribution-legend > div {
+  font-size: 13px;
+  color: #4e6858;
+}
+.distribution-legend strong {
+  font-size: 13px;
+  color: #315640;
+  font-variant-numeric: tabular-nums;
+}
+.chart-axis {
+  font-size: 11px;
+  fill: #647c6d;
+}
+.chart-value {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #245641;
+}
+.chart-month {
+  font-size: 11px;
+  fill: #647c6d;
+}
+
+/* Controles y ayudas mantienen el mismo tamaño entre módulos y diálogos. */
+label,
+.form-grid label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #486152;
+}
+input:not([type='checkbox']):not([type='radio']):not([type='file']),
+select,
+textarea,
+.form-grid input:not([type='checkbox']):not([type='radio']),
+.form-grid select,
+.form-grid textarea {
+  font-size: 14px;
+  font-weight: 400;
+  border-radius: 9px;
+  border-color: #d3dfd5;
+  min-height: 44px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #75887b;
+}
+.p-dropdown {
+  border-radius: 9px;
+  border-color: #d3dfd5;
+  min-height: 44px;
+}
+.p-dropdown .p-dropdown-label {
+  font-size: 14px;
+}
+.p-dropdown-panel .p-dropdown-item {
+  padding: 12px 16px;
+  font-size: 14px;
+}
+/* Los filtros breves usan el mismo selector visual, sin el menú azul nativo del sistema. */
+.toolbar-right .p-dropdown.module-filter {
+  width: 100%;
+  max-width: 100%;
+  background: #fff;
+  border-color: #cddcd2;
+}
+.module-filter-control {
+  display: block;
+  width: 210px;
+  min-width: 0;
+  max-width: calc(100% - 54px);
+}
+.module-filter-control.configuration-filter {
+  width: 350px;
+}
+.group-description {
+  display: block;
+  margin-top: 3px;
+}
+.module-filter .p-dropdown-label {
+  font-size: 13px;
+  font-weight: 400;
+}
+.module-filter.p-focus {
+  border-color: #278066;
+  box-shadow: 0 0 0 3px #176d591f;
+}
+.p-dropdown-panel.module-filter-panel {
+  border: 1px solid #d5e2d9;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 12px 32px #163d2a1c;
+  overflow: hidden;
+}
+.p-dropdown-panel.module-filter-panel .p-dropdown-items {
+  padding: 6px;
+}
+.p-dropdown-panel.module-filter-panel .p-dropdown-items .p-dropdown-item {
+  margin: 2px 0;
+  padding: 11px 13px;
+  border-radius: 7px;
+  color: #375849;
+  font-size: 13px;
+  white-space: normal;
+}
+.p-dropdown-panel.module-filter-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: #e5f2e9;
+  color: #175c41;
+  font-weight: 600;
+}
+.p-dropdown-panel.module-filter-panel
+  .p-dropdown-items
+  .p-dropdown-item:not(.p-highlight):not(.p-disabled):hover {
+  background: #f0f6f2;
+  color: #254e3b;
+}
+.form-note {
+  font-size: 13px;
+  color: #536c55;
+  border-radius: 10px;
+  background: #f0f6ec;
+  line-height: 1.65;
+}
+.form-section h3 {
+  font-size: 15px;
+  color: #365b42;
+}
+.form-section p,
+.registration-help {
+  font-size: 13px;
+  color: var(--muted);
+}
+.module-callout {
+  border-radius: 12px;
+  background: #edf5ef;
+  border-color: #dce9dd;
+}
+.module-callout strong {
+  font-size: 14px;
+  color: #315d40;
+}
+.module-callout p {
+  font-size: 13px;
+  color: #607560;
+  line-height: 1.65;
+}
+.hierarchy-note strong {
+  font-size: 13px;
+}
+.hierarchy-note span {
+  font-size: 12px;
+  color: #607560;
+}
+.modal {
+  border-radius: 16px;
+  box-shadow: 0 24px 90px #09271d3b;
+}
+.modal-header h2 {
+  font-size: 22px;
+}
+.modal-footer {
+  background: #f7faf7;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.main-footer {
+  font-size: 11px;
+  color: #6c7f70;
+}
+.empty h3 {
+  font-size: 16px;
+  color: #375641;
+}
+.empty p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 1000px) {
+  .heading-actions {
+    justify-content: flex-start;
+  }
+  .page-heading {
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    padding: 18px;
+  }
+  .stat-card > strong {
+    font-size: 34px;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    padding: 24px 16px 0;
+  }
+  .topbar {
+    padding: 0 16px;
+    height: 68px;
+  }
+  .topbar-left {
+    gap: 8px;
+  }
+  .topbar-right {
+    gap: 8px;
+  }
+  .topbar-left > span {
+    font-size: 12px;
+  }
+  .user-info {
+    max-width: 130px;
+  }
+  .user-info strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .heading-actions {
+    width: 100%;
+    max-width: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding-top: 4px;
+    gap: 10px;
+  }
+  .heading-actions .button {
+    min-height: 44px;
+    font-size: 12px;
+    padding: 11px 12px;
+  }
+  .heading-actions .button.primary {
+    grid-column: 1 / -1;
+  }
+  .heading-actions .button:only-child {
+    grid-column: 1 / -1;
+  }
+  .sidebar-close {
+    display: inline-flex;
+    position: absolute;
+    top: 25px;
+    right: 8px;
+    color: #dcece1;
+    font-size: 26px;
+  }
+  .sidebar-close:hover {
+    background: #ffffff12;
+    color: #fff;
+  }
+  .icon-button,
+  .row-actions > button,
+  .text-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .table-toolbar {
+    align-items: stretch;
+    padding: 16px;
+  }
+  .search-box {
+    width: 100%;
+  }
+  .toolbar-right {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .toolbar-right select {
+    flex: 1;
+    max-width: none;
+  }
+  .panel-heading {
+    padding: 20px 18px 0;
+    flex-wrap: wrap;
+  }
+  .stats-grid {
+    gap: 12px;
+  }
+  .stat-top {
+    align-items: flex-start;
+  }
+  .stat-top > span:first-child {
+    font-size: 12px;
+  }
+  .stat-bottom {
+    font-size: 11px;
+  }
+  .stat-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .modal-header,
+  .modal-body,
+  .modal-footer {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  /* 16px evita el zoom automático del navegador al enfocar campos en móviles. */
+  input:not([type='checkbox']):not([type='radio']):not([type='file']),
+  select,
+  textarea,
+  .form-grid input:not([type='checkbox']):not([type='radio']),
+  .form-grid select,
+  .form-grid textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 420px) {
+  .topbar-left > span {
+    display: none;
+  }
+  .stat-card {
+    padding: 15px;
+  }
+  .stat-top {
+    gap: 8px;
+  }
+  .stat-bottom {
+    gap: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-card {
+    transition: none;
+  }
+  .stat-card:hover:not(:disabled) {
+    transform: none;
+  }
+}

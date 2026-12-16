@@ -1,5 +1,34 @@
-import { Subject } from 'rxjs';
+import { Subject, of } from 'rxjs';
 import { ListadoComponent } from './listado.component';
+
+describe('Grupos de Configuración según el catálogo', () => {
+  it('usa el código real y reinicia la página sin inferir el grupo por el ID del valor', async () => {
+    const api = jasmine.createSpyObj('catalogos', ['pagina', 'gruposConfiguracion']);
+    api.pagina.and.returnValue(
+      of({
+        rows: [{ id: 305, groupCode: 'CATEGORIA_BIEN', name: 'Arte' }],
+        page: 0,
+        size: 10,
+        hasMore: true,
+      })
+    );
+    api.gruposConfiguracion.and.returnValue(
+      of([{ id: 1, code: 'CATEGORIA_BIEN', name: 'Categorías de bienes' }])
+    );
+    const list = new ListadoComponent({} as any, {} as any, api, {} as any);
+    list.moduleId = 110;
+    list.index = 4;
+    const pending = list.filterChanged('CATEGORIA_BIEN');
+    expect(list.index).toBe(0);
+    expect(api.pagina).toHaveBeenCalledWith(110, 0, 'CATEGORIA_BIEN');
+    await pending;
+    expect(list.filterOptions[1]).toEqual({
+      id: 'CATEGORIA_BIEN',
+      name: 'CATEGORIA_BIEN · Categorías de bienes',
+    });
+    expect(list.filtered.map((row) => row.id)).toEqual([305]);
+  });
+});
 
 describe('Búsqueda de activos', () => {
   it('conserva el último resultado cuando las respuestas llegan fuera de orden', async () => {

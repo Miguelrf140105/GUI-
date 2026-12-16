@@ -1,5 +1,5 @@
 <div class="files-panel">
-  <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <ng-container *ngIf="canUpload"
     ><input
       #uploadInput

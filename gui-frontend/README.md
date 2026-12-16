@@ -8,7 +8,7 @@ Angular 13.3.12, TypeScript 4.6.4 y PrimeNG. Abrir **esta carpeta** en VS Code.
 npm start
 ```
 
-Abrir **http://localhost:4200/**. Angular recompila al guardar. La API debe estar iniciada desde IntelliJ en 8080; `proxy.conf.json` redirige `/api` al backend.
+Abrir **http://localhost:4200/**. Angular recompila al guardar. La API debe estar iniciada desde IntelliJ en 8081; `proxy.conf.json` redirige `/api` al backend.
 
 F5 con **GUI Angular** ejecuta previamente **GUI Angular: iniciar** y abre Edge. Si ya existe un servidor en 4200, detenerlo antes de iniciar otra tarea.
 

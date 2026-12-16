@@ -1,0 +1,55 @@
+:host {
+  display: contents;
+}
+.operation-entry {
+  display: grid;
+  gap: 12px;
+  font-size: 12px;
+  color: #58716b;
+}
+.operation-entry .button {
+  justify-self: start;
+}
+.asset-edit-body {
+  display: grid;
+  gap: 20px;
+}
+.asset-name-code {
+  padding: 14px 16px;
+  border: 1px solid var(--locked-border);
+  border-radius: 10px;
+}
+.asset-name-code small {
+  display: block;
+  color: inherit;
+  font-size: 11px;
+  margin-bottom: 6px;
+}
+.asset-name-code strong {
+  font-size: 17px;
+  letter-spacing: 0.5px;
+  color: inherit;
+}
+fieldset {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+legend {
+  padding: 0 6px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.asset-edit-reason {
+  display: grid;
+  gap: 8px;
+}
+.check-label {
+  margin-bottom: 16px;
+}
+@media (max-width: 600px) {
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

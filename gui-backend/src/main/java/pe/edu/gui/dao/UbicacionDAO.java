@@ -23,11 +23,15 @@ public class UbicacionDAO extends BaseDAO implements IUbicacionDAO {
      */
     @Override
     public ResultadoRegistro eliminar(int actor, int id) {
-        return guardar(actor, 503, new Requests.LocationDelete(id));
+        return guardar(
+                actor,
+                "EXEC INV.SQL_UBICACION @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?",
+                3,
+                new Requests.LocationDelete(id));
     }
 
     @Override
     public ResultadoRegistro guardar(int actor, Requests.Location dto) {
-        return guardar(actor, 502, dto);
+        return guardar(actor, "EXEC INV.SQL_UBICACION @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 1, dto);
     }
 }

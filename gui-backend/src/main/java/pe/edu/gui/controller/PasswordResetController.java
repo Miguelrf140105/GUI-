@@ -1,7 +1,7 @@
 package pe.edu.gui.controller;
 
-import jakarta.validation.Valid;
-import jakarta.validation.constraints.*;
+import javax.validation.Valid;
+import javax.validation.constraints.*;
 import java.util.*;
 import org.springframework.web.bind.annotation.*;
 import pe.edu.gui.service.PasswordResetService;

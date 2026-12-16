@@ -1,6 +1,6 @@
 <form #locationForm="ngForm" class="editor-form" (ngSubmit)="submit(locationForm)">
   <div class="modal-body" [attr.inert]="busy ? '' : null">
-    <div *ngIf="error" role="alert" class="alert error">{{ error }}</div>
+    <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
     <div class="location-create-intro">
       <h3>Organiza el nuevo espacio</h3>
       <p>Indica qué vas a crear y dónde estará. El código se asigna automáticamente.</p>

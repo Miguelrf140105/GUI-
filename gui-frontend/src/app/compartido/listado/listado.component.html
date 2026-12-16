@@ -1,4 +1,4 @@
-<div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+<ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
 <div class="page-heading">
   <div>
     <div class="eyebrow">GESTIÓN UNIVERSITARIA <span>/</span> {{ current.label | uppercase }}</div>
@@ -125,7 +125,21 @@
       <gui-icon name="FolderTree"></gui-icon>Crear tipo de producto</button
     ><span>Las características se configuran por tipo de producto.</span>
   </div>
-  <section class="panel table-panel">
+  <!-- En móvil se explica el recorrido aun cuando no existan solicitudes para mostrar. -->
+  <section
+    *ngIf="moduleId === 40"
+    class="movement-mobile-guide"
+    aria-label="Etapas de un movimiento"
+  >
+    <h2>Seguimiento de movimientos</h2>
+    <ol>
+      <li><span>1</span>Solicitar</li>
+      <li><span>2</span>Autorizar</li>
+      <li><span>3</span>Despachar</li>
+      <li><span>4</span>Confirmar</li>
+    </ol>
+  </section>
+  <section class="panel table-panel" [class.movement-panel]="moduleId === 40">
     <div class="table-toolbar">
       <div class="search-box">
         <gui-icon name="Search"></gui-icon
@@ -136,6 +150,17 @@
         />
       </div>
       <div class="toolbar-right" [class.egress-filters]="moduleId === 150">
+        <button
+          *ngIf="moduleId === 30"
+          type="button"
+          class="button secondary mobile-filter-toggle"
+          [attr.aria-expanded]="inventoryFiltersOpen"
+          aria-controls="inventory-column-filters"
+          (click)="inventoryFiltersOpen = !inventoryFiltersOpen"
+        >
+          <gui-icon name="Search"></gui-icon>
+          {{ hasColumnFilters ? 'Filtros activos' : 'Filtrar columnas' }}
+        </button>
         <ng-container *ngIf="moduleId === 150">
           <select aria-label="Tipo de egreso" [(ngModel)]="egressType">
             <option value="">Todos los tipos</option>
@@ -154,63 +179,110 @@
         >
           Limpiar filtros
         </button>
-        <select
+        <p-dropdown
           *ngIf="[40, 110].includes(moduleId)"
-          aria-label="Filtrar registros"
-          [(ngModel)]="filter"
-        >
-          <option value="">
-            {{ moduleId === 110 ? 'Todos los grupos' : 'Todos los estados' }}
-          </option>
-          <option *ngFor="let item of filters" [value]="item.id">{{ item.name }}</option></select
+          ariaLabel="Filtrar registros"
+          [options]="filterOptions"
+          optionLabel="name"
+          optionValue="id"
+          [ngModel]="filter"
+          (onChange)="filterChanged($event.value)"
+          class="module-filter-control"
+          [class.configuration-filter]="moduleId === 110"
+          [autoDisplayFirst]="false"
+          styleClass="module-filter"
+          panelStyleClass="module-filter-panel"
+          appendTo="body"
+        ></p-dropdown
         ><button class="icon-button" aria-label="Actualizar" (click)="load()">
           <gui-icon name="RefreshCw"></gui-icon>
         </button>
       </div>
     </div>
     <div class="table-scroll">
-      <table>
+      <table
+        role="table"
+        class="mobile-card-table"
+        [class.inventory-table]="moduleId === 30"
+        [class.mobile-filters-open]="inventoryFiltersOpen"
+      >
         <thead>
           <tr>
             <th *ngFor="let column of columns" scope="col">
               {{ column.label }}
-              <input
-                *ngIf="moduleId === 30"
-                class="column-search"
-                [attr.aria-label]="'Filtrar por ' + column.label"
-                [placeholder]="'Buscar…'"
-                [(ngModel)]="columnQueries[column.key]"
-                autocomplete="off"
-              />
             </th>
-            <th class="actions-column">Acciones</th>
+            <th class="actions-column" scope="col" [attr.rowspan]="moduleId === 30 ? 2 : null">
+              Acciones
+            </th>
+          </tr>
+          <!-- Una fila independiente mantiene alineados los títulos y sus filtros. -->
+          <tr *ngIf="moduleId === 30" class="inventory-filter-row" id="inventory-column-filters">
+            <td *ngFor="let column of columns" [attr.data-label]="column.label">
+              <div class="inventory-column-filter" [class.has-value]="columnQueries[column.key]">
+                <gui-icon name="Search" aria-hidden="true"></gui-icon>
+                <input
+                  class="column-search"
+                  [attr.aria-label]="'Filtrar por ' + column.label"
+                  placeholder="Filtrar…"
+                  [(ngModel)]="columnQueries[column.key]"
+                  autocomplete="off"
+                />
+                <button
+                  *ngIf="columnQueries[column.key]"
+                  type="button"
+                  class="column-filter-clear"
+                  [attr.aria-label]="'Limpiar filtro de ' + column.label"
+                  (click)="columnQueries[column.key] = ''"
+                >
+                  <gui-icon name="X" aria-hidden="true"></gui-icon>
+                </button>
+              </div>
+            </td>
           </tr>
         </thead>
         <tbody>
           <tr *ngFor="let row of filtered">
             <td
               *ngFor="let column of columns"
+              [attr.data-label]="column.label"
+              [class.mobile-primary]="column.key === 'name'"
               [class.product-name-cell]="moduleId === 30 && column.key === 'name'"
             >
-              <gui-product-thumbnail
-                *ngIf="moduleId === 30 && column.key === 'name'"
-                [photoId]="row.photoId"
-                [label]="row.name"
-              ></gui-product-thumbnail>
-              <gui-badge *ngIf="column.key === 'status'" [value]="row.status"></gui-badge
-              ><ng-container *ngIf="column.key === 'date'">{{
-                row.date | date : 'dd MMM yyyy'
-              }}</ng-container
-              ><ng-container *ngIf="column.key !== 'status' && column.key !== 'date'"
-                ><span [class.code]="column.key === 'code'">{{ row[column.key] ?? '—' }}</span
-                ><small
-                  *ngIf="column.key === 'name' && moduleId === 30 && row.movementStatus"
-                  class="transit-text"
-                  >{{ row.movementStatus }}</small
-                ></ng-container
-              >
+              <div [class.product-cell-content]="moduleId === 30 && column.key === 'name'">
+                <gui-product-thumbnail
+                  *ngIf="moduleId === 30 && column.key === 'name'"
+                  [photoId]="row.photoId"
+                  [label]="row.name"
+                ></gui-product-thumbnail>
+                <div>
+                  <gui-badge *ngIf="column.key === 'status'" [value]="row.status"></gui-badge
+                  ><ng-container *ngIf="column.key === 'date'">{{
+                    row.date | date : 'dd MMM yyyy'
+                  }}</ng-container
+                  ><ng-container *ngIf="column.key !== 'status' && column.key !== 'date'"
+                    ><span
+                      [class.code]="
+                        column.key === 'code' || (moduleId === 110 && column.key === 'family')
+                      "
+                      >{{
+                        moduleId === 110 && column.key === 'family'
+                          ? row.groupCode
+                          : row[column.key] ?? '—'
+                      }}</span
+                    ><small
+                      *ngIf="moduleId === 110 && column.key === 'family'"
+                      class="cell-muted group-description"
+                      >{{ row.family }}</small
+                    ><small
+                      *ngIf="column.key === 'name' && moduleId === 30 && row.movementStatus"
+                      class="transit-text"
+                      >{{ row.movementStatus }}</small
+                    ></ng-container
+                  >
+                </div>
+              </div>
             </td>
-            <td>
+            <td data-label="Acciones" class="mobile-actions-cell">
               <div class="row-actions">
                 <ng-container *ngIf="moduleId === 30"
                   ><button [attr.aria-label]="'Ver ' + row.code" (click)="selected = row">
@@ -219,7 +291,7 @@
                     <gui-icon name="QrCode"></gui-icon></button></ng-container
                 ><button
                   *ngIf="moduleId === 30 && auth.can(302) && auth.can(504)"
-                  [attr.aria-label]="'Editar nombre de ' + row.code"
+                  [attr.aria-label]="'Editar equipo ' + row.code"
                   (click)="open('asset-name', row)"
                 >
                   <gui-icon name="Pencil"></gui-icon></button
@@ -314,11 +386,15 @@
       [text]="
         query || filter || egressType || dateFrom || dateTo || hasColumnFilters
           ? 'Sin coincidencias'
+          : moduleId === 40
+          ? 'Todavía no hay movimientos'
           : 'Aún no hay registros'
       "
       [detail]="
         moduleId === 150
           ? 'Las donaciones y bajas aparecerán al confirmar su salida en Movimientos.'
+          : moduleId === 40
+          ? 'Solicita un movimiento para seguir aquí su autorización, despacho y confirmación.'
           : 'Los registros de este módulo aparecerán aquí.'
       "
     ></gui-empty>
@@ -362,6 +438,8 @@
   <gui-asset-name
     *ngIf="modal.kind === 'asset-name'"
     [asset]="modal.row || {}"
+    [canMove]="auth.can(402)"
+    (requestMovement)="editMovement($event)"
     (busyChange)="modalBusy = $event"
     (cancel)="close()"
     (saved)="saved()"
@@ -463,13 +541,12 @@
       Solo se puede eliminar si no contiene otros espacios, activos, movimientos pendientes ni
       alcances de usuarios asociados. No se eliminarán ubicaciones hijas automáticamente.
     </p>
-    <p
-      class="location-delete-warning"
-      role="alert"
-      *ngIf="locationDeleteBlock || locationDeleteError"
-    >
-      {{ locationDeleteBlock || locationDeleteError }}
-    </p>
+    <ng-container
+      [guiNotify]="
+        locationDeleteBlock || locationDeleteError ? locationDeleteBlock || locationDeleteError : ''
+      "
+      [tone]="locationDeleteError ? 'error' : 'warning'"
+    ></ng-container>
   </div>
   <div class="modal-footer">
     <button
@@ -502,13 +579,11 @@
       RUC / identificación: <strong>{{ providerDelete.document }}</strong>
     </p>
     <p>Se retirará del listado y no podrá seleccionarse para nuevas operaciones.</p>
-    <p>
-      Es un borrado lógico: el proveedor seguirá almacenado en la base de datos. Sus ingresos,
-      documentos, movimientos anteriores e historial se conservarán.
-    </p>
-    <p *ngIf="providerDeleteError" class="location-delete-warning" role="alert">
-      {{ providerDeleteError }}
-    </p>
+    <p>Sus ingresos, documentos y movimientos anteriores se conservarán en el historial.</p>
+    <ng-container
+      [guiNotify]="providerDeleteError ? providerDeleteError : ''"
+      tone="error"
+    ></ng-container>
   </div>
   <div class="modal-footer">
     <button
@@ -536,7 +611,10 @@
   (close)="assetDelete = null"
 >
   <div class="modal-body asset-delete-copy">
-    <div *ngIf="assetDeleteError" class="alert error" role="alert">{{ assetDeleteError }}</div>
+    <ng-container
+      [guiNotify]="assetDeleteError ? assetDeleteError : ''"
+      tone="error"
+    ></ng-container>
     <p>
       ¿Eliminar el registro de <strong>{{ assetDelete.name }}</strong> ({{ assetDelete.code }})?
     </p>

@@ -1,4 +1,13 @@
 <aside class="sidebar" [class.open]="layout.mobile">
+  <button
+    *ngIf="layout.mobile"
+    type="button"
+    class="icon-button sidebar-close"
+    aria-label="Cerrar menú"
+    (click)="layout.mobile = false"
+  >
+    ×
+  </button>
   <a class="brand" routerLink="/dashboard"
     ><span class="brand-mark"><gui-icon name="GraduationCap" [size]="26"></gui-icon></span
     ><span

@@ -1,5 +1,5 @@
 <div class="qr-panel">
-  <div *ngIf="error" role="alert" class="alert error">{{ error }}</div>
+  <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
   <p *ngIf="loading" role="status">Preparando etiquetas…</p>
   <p>
     {{ labels.length }} etiqueta(s) · 3,5 cm de ancho × 3 cm de alto · {{ pages.length }} hoja(s) A4

@@ -31,7 +31,8 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
      */
     @Override
     public ResultadoRegistro solicitar(int actor, Requests.Movement dto) {
-        return guardar(actor, 402, dto);
+        return guardar(
+                actor, "EXEC INV.SQL_MOVIMIENTO @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", 3, dto);
     }
 
     /**
@@ -42,18 +43,19 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
     public ResultadoRegistro avanzar(int actor, EtapaMovimiento stage, Requests.Transition dto) {
         int action =
                 switch (stage) {
-                    case AUTORIZAR -> 403;
-                    case DESPACHAR -> 404;
-                    case RECIBIR -> 405;
+                    case AUTORIZAR -> 4;
+                    case DESPACHAR -> 5;
+                    case RECIBIR -> 6;
                 };
-        return guardar(actor, action, dto);
+        return guardar(
+                actor, "EXEC INV.SQL_MOVIMIENTO @LIUSUARI=?,@LITIPSQL=?,@LXDATOSX=?", action, dto);
     }
 
     /** Obtiene el estado y la ubicación del activo dentro del alcance del usuario. */
     @Override
     public Activo activo(int actor, int id) {
         var r =
-                sql.query("EXEC INV.sp_ContextoServicio @usuario=?,@vista=2,@id=?", actor, id)
+                sql.query("EXEC INV.CON_SERVICIO @LIUSUARI=?,@LITIPSQL=2,@LIIDREGI=?", actor, id)
                         .get(0);
         return new Activo(number(r, "id"), number(r, "stateId"), optionalNumber(r, "locationId"));
     }
@@ -62,7 +64,7 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
     @Override
     public TipoMovimiento tipo(int actor, int id) {
         var r =
-                sql.query("EXEC INV.sp_Lookup ?,7", actor).stream()
+                sql.query("EXEC INV.CON_CATALOGO @LIUSUARI=?,@LITIPSQL=7", actor).stream()
                         .filter(x -> number(x, "id") == id)
                         .findFirst()
                         .orElseThrow(
@@ -79,7 +81,7 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
     @Override
     public int estado(int actor, long id) {
         return number(
-                sql.query("EXEC INV.sp_ContextoServicio @usuario=?,@vista=3,@id=?", actor, id)
+                sql.query("EXEC INV.CON_SERVICIO @LIUSUARI=?,@LITIPSQL=3,@LIIDREGI=?", actor, id)
                         .get(0),
                 "stateId");
     }
@@ -89,7 +91,7 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
     public Optional<MovimientoRegistrado> porClave(int actor, UUID key) {
         return sql
                 .query(
-                        "EXEC INV.sp_ContextoServicio @usuario=?,@vista=4,@clave=?",
+                        "EXEC INV.CON_SERVICIO @LIUSUARI=?,@LITIPSQL=4,@LGCLAVE=?",
                         actor,
                         key.toString())
                 .stream()
@@ -104,12 +106,22 @@ public class MovimientoDAO extends BaseDAO implements IMovimientoDAO {
                                         optionalNumber(r, "institutionId"),
                                         (String) r.get("reason")));
     }
+
     @Override
     public void vincularLote(int actor, UUID key, long movementId) {
-        sql.execute("EXEC INV.sp_MovimientoVincularLote ?,?,?", actor, key.toString(), movementId);
+        sql.execute(
+                "EXEC INV.SQL_MOVIMIENTO @LITIPSQL=2,@LIUSUARI=?,@LGCLAVE=?,@LIMOVIMI=?",
+                actor,
+                key.toString(),
+                movementId);
     }
+
     @Override
     public void reservarLote(int actor, UUID key, String fingerprint) {
-        sql.execute("EXEC INV.sp_LoteMovimientoReservar ?,?,?",actor,key.toString(),fingerprint);
+        sql.execute(
+                "EXEC INV.SQL_MOVIMIENTO @LITIPSQL=1,@LIUSUARI=?,@LGCLAVE=?,@LSHUELLA=?",
+                actor,
+                key.toString(),
+                fingerprint);
     }
 }

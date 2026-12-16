@@ -13,21 +13,30 @@ import { InicioSesionService } from '../../servicios/usuarios/login/iniciar-sesi
 describe('Escritura en el formulario real de bienes', () => {
   beforeEach(async () => {
     const lookups: Record<string, any[]> = {
-      families: [{ id: 44, name: 'Monitor' }, { id: 45, name: 'Mouse' }],
-      products: [{ id: 636, familyId: 44, name: 'Monitor existente', brand: 'Marca', model: 'Modelo' }],
+      families: [
+        { id: 44, name: 'Monitor' },
+        { id: 45, name: 'Mouse' },
+      ],
+      products: [
+        { id: 636, familyId: 44, name: 'Monitor existente', brand: 'Marca', model: 'Modelo' },
+      ],
     };
     await TestBed.configureTestingModule({
       imports: [SharedModule, NoopAnimationsModule],
       providers: [
         { provide: AplicacionService, useValue: { options: (key: string) => lookups[key] || [] } },
-        { provide: InventarioService, useValue: {} },
+        { provide: InventarioService, useValue: { politicas: () => of([]) } },
         { provide: CatalogosService, useValue: { pagina: () => of({ rows: [], hasMore: false }) } },
         { provide: InicioSesionService, useValue: { can: () => false } },
       ],
     }).compileComponents();
   });
 
-  for (const transition of ['Mouse nuevo', 'Monitor reutilizado a Mouse', 'Monitor reutilizado a Nuevo']) {
+  for (const transition of [
+    'Mouse nuevo',
+    'Monitor reutilizado a Mouse',
+    'Monitor reutilizado a Nuevo',
+  ]) {
     it(`permite escribir nombre, marca y modelo: ${transition}`, async () => {
       const fixture = TestBed.createComponent(InventarioRegistroComponent);
       const component = fixture.componentInstance;
@@ -45,8 +54,11 @@ describe('Escritura en el formulario real de bienes', () => {
       await fixture.whenStable();
       const key = component.lines[0].key;
       for (const field of ['name', 'brand', 'model'] as const) {
-        const findInput = () => fixture.debugElement.queryAll(By.directive(NgModel))
-          .find((element) => element.injector.get(NgModel).name === `${field}-${key}`)!.nativeElement as HTMLInputElement;
+        const findInput = () =>
+          fixture.debugElement
+            .queryAll(By.directive(NgModel))
+            .find((element) => element.injector.get(NgModel).name === `${field}-${key}`)!
+            .nativeElement as HTMLInputElement;
         const input = findInput();
         expect(input).not.toBeNull();
         expect(input.readOnly).toBeFalse();

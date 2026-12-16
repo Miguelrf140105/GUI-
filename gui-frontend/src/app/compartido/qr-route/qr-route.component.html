@@ -1,4 +1,4 @@
-<p *ngIf="error" class="alert error">{{ error }}</p>
+<ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
 <gui-loading *ngIf="!asset && !error"></gui-loading
 ><gui-ficha *ngIf="asset" [asset]="asset" (close)="close()" (qr)="qr = true"></gui-ficha
 ><gui-modal *ngIf="qr && asset" title="Etiqueta del activo" (close)="qr = false"

@@ -1,0 +1,22 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="GUI Local" type="Application" factoryName="Application">
+    <envs>
+      <env name="GUI_DB_URL" value="jdbc:sqlserver://localhost:1444;databaseName=GUI_BP;encrypt=true;trustServerCertificate=true;integratedSecurity=true;ipAddressPreference=IPv4First;sslProtocol=TLSv1" />
+      <env name="GUI_DB_USER" value="" />
+      <env name="GUI_DB_PASSWORD" value="" />
+      <env name="GUI_BIND_ADDRESS" value="127.0.0.1" />
+      <env name="GUI_API_PORT" value="8081" />
+      <env name="GUI_SECURE_COOKIE" value="false" />
+      <env name="GUI_BOOTSTRAP_USERNAME" value="" />
+      <env name="GUI_BOOTSTRAP_PASSWORD" value="" />
+    </envs>
+    <option name="INCLUDE_PROVIDED_SCOPE" value="true" />
+    <option name="MAIN_CLASS_NAME" value="pe.edu.gui.GuiApplication" />
+    <module name="gui-api" />
+    <option name="VM_PARAMETERS" value="-Dspring.config.additional-location=optional:file:../.runtime/mail-local.properties -Djava.library.path=&quot;$PROJECT_DIR$/../.runtime/sqljdbc-auth&quot; -Djava.security.properties=&quot;$PROJECT_DIR$/../.runtime/local-tls.properties&quot;" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

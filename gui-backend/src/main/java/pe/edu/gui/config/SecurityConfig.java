@@ -44,7 +44,9 @@ public class SecurityConfig {
   SecurityFilterChain security(HttpSecurity http, SeguridadService seguridad) throws Exception {
     return http.authorizeHttpRequests(
             a ->
-                a.requestMatchers(
+                a.antMatchers(
+                        "/", "/index.html", "/*.js", "/*.css", "/*.ico", "/*.png", "/*.svg", "/*.woff", "/*.woff2", "/*.ttf", "/*.eot", "/assets/**",
+                        "/login", "/recuperar-contrasena", "/dashboard", "/inventario", "/movimientos", "/ubicaciones", "/mantenimiento", "/proveedores", "/ingresos", "/egresos", "/documentos", "/reportes", "/usuarios", "/roles", "/configuracion", "/auditoria", "/a/*",
                         "/api/auth/csrf",
                         "/api/auth/login",
                         "/api/auth/recovery/status",
@@ -81,7 +83,7 @@ public class SecurityConfig {
                                 + "form-action 'self'; frame-ancestors 'none'")))
         .addFilterAfter(
             new pe.edu.gui.filter.PasswordVersionFilter(seguridad),
-            org.springframework.security.web.context.SecurityContextHolderFilter.class)
+            org.springframework.security.web.context.SecurityContextPersistenceFilter.class)
         .addFilterBefore(
             new pe.edu.gui.filter.PasswordRecoveryThrottle(),
             UsernamePasswordAuthenticationFilter.class)

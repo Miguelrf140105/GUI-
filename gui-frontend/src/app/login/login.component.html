@@ -50,7 +50,7 @@
           required
           [(ngModel)]="password"
       /></label>
-      <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+      <ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
       <button class="button primary login-submit" [disabled]="busy">
         {{ busy ? 'Ingresando…' : 'Iniciar sesión' }}<gui-icon name="ArrowRight"></gui-icon>
       </button>

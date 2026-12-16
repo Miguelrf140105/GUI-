@@ -27,7 +27,11 @@ public class DocumentoDAO implements IDocumentoDAO {
     /** Lista adjuntos de un documento o de un activo, según el padre indicado. */
     @Override
     public List<Map<String, Object>> listar(int actor, Integer document, Integer asset) {
-        return sql.query("EXEC DOC.sp_Adjuntos ?,?,?", actor, document, asset);
+        return sql.query(
+                "EXEC DOC.CON_ADJUNTO @LITIPSQL=1,@LIUSUARI=?,@LIDOCUME=?,@LIACTIVO=?",
+                actor,
+                document,
+                asset);
     }
 
     /**
@@ -45,7 +49,7 @@ public class DocumentoDAO implements IDocumentoDAO {
             String hash,
             byte[] bytes) {
         sql.execute(
-                "EXEC DOC.sp_AdjuntoGuardar ?,?,?,?,?,?,?,?,?",
+                "EXEC DOC.SQL_ADJUNTO @LITIPSQL=1,@LIUSUARI=?,@LGIDREGI=?,@LIDOCUME=?,@LIACTIVO=?,@LSNOMBRE=?,@LSTIPMIM=?,@LITAMANO=?,@LSSHA256=?,@LVCONTEN=?",
                 actor,
                 id.toString(),
                 document,
@@ -60,7 +64,11 @@ public class DocumentoDAO implements IDocumentoDAO {
     /** Lee un adjunto aplicando permisos y alcance; su UUID no concede acceso por sí solo. */
     @Override
     public ArchivoAdjunto descargar(int actor, UUID id) {
-        var rows = sql.query("EXEC DOC.sp_AdjuntoLeer ?,?", actor, id.toString());
+        var rows =
+                sql.query(
+                        "EXEC DOC.CON_ADJUNTO @LITIPSQL=2,@LIUSUARI=?,@LGIDREGI=?",
+                        actor,
+                        id.toString());
         if (rows.isEmpty()) {
             throw new NoSuchElementException("Adjunto inexistente");
         }

@@ -1,29 +1,189 @@
-<form class="editor-form" (ngSubmit)="submit()">
-  <div class="modal-body">
-    <div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
-    <div class="asset-name-code">
-      <small>Código patrimonial · protegido</small><strong>{{ asset.code }}</strong>
+<form class="editor-form" #editForm="ngForm" (ngSubmit)="submit(editForm)">
+  <div class="modal-body asset-edit-body">
+    <ng-container [guiNotify]="error" tone="error"></ng-container>
+    <div class="asset-name-code gui-readonly">
+      <small>Código patrimonial</small><strong>{{ asset.code }}</strong>
     </div>
-    <label class="asset-name-field"
-      >Nombre del producto *<input
-        name="assetName"
-        aria-label="Nombre del producto"
-        [(ngModel)]="name"
-        maxlength="200"
+    <gui-loading *ngIf="loading"></gui-loading>
+    <button *ngIf="error && !loading" type="button" class="button secondary" (click)="load()">
+      Recargar ficha
+    </button>
+    <fieldset *ngIf="!loading && form.expectedVersion" [disabled]="busy">
+      <legend>Datos del equipo</legend>
+      <div class="form-grid">
+        <label class="full-width"
+          >Nombre *<input name="name" [(ngModel)]="form.name" required maxlength="200"
+        /></label>
+        <label
+          >Categoría *<select
+            name="category"
+            [ngModel]="form.categoryId"
+            (ngModelChange)="categoryChanged($event)"
+            required
+          >
+            <option [ngValue]="null">Seleccionar</option>
+            <option *ngFor="let category of categories" [ngValue]="category.id">
+              {{ category.name }}
+            </option>
+          </select></label
+        >
+        <label
+          >Tipo de equipo *<select
+            name="familyId"
+            [ngModel]="form.familyId"
+            (ngModelChange)="familyChanged($event)"
+            required
+          >
+            <option [ngValue]="null">Seleccionar</option>
+            <option *ngFor="let family of families" [ngValue]="family.id">{{ family.name }}</option>
+          </select></label
+        >
+        <label>Marca<input name="brand" [(ngModel)]="form.brand" maxlength="80" /></label>
+        <label>Modelo<input name="model" [(ngModel)]="form.model" maxlength="80" /></label>
+        <label>Serie<input name="serial" [(ngModel)]="form.serial" maxlength="100" /></label>
+        <label
+          >Fecha de adquisición *<input
+            type="date"
+            name="acquisitionDate"
+            [(ngModel)]="form.acquisitionDate"
+            required
+        /></label>
+        <label class="full-width"
+          >Ubicación actual<input [value]="currentLocation" readonly
+        /></label>
+        <label
+          >Responsable<select name="responsibleId" [(ngModel)]="form.responsibleId">
+            <option [ngValue]="null">Sin asignar</option>
+            <option *ngFor="let person of app.options('people')" [ngValue]="person.id">
+              {{ person.name }}
+            </option>
+          </select></label
+        >
+        <label>Estado actual<input [value]="currentState" readonly /></label>
+        <div class="full-width operation-entry">
+          <p>Los cambios de ubicación y estado se realizan mediante un movimiento autorizado.</p>
+          <button
+            *ngIf="canMove && !finalState"
+            type="button"
+            class="button secondary"
+            (click)="move()"
+          >
+            Solicitar movimiento
+          </button>
+        </div>
+      </div>
+    </fieldset>
+    <fieldset *ngIf="!loading && fields.length" [disabled]="busy">
+      <legend>Características</legend>
+      <div class="form-grid">
+        <label *ngFor="let field of fields; trackBy: trackField"
+          >{{ field.name }}{{ field.unit ? ' (' + field.unit + ')' : ''
+          }}{{ field.required ? ' *' : '' }}
+          <select
+            *ngIf="field.dataType === 3"
+            [name]="'spec-' + field.id"
+            [attr.name]="'spec-' + field.id"
+            [(ngModel)]="values[field.id]"
+            [required]="field.required"
+          >
+            <option value="">Seleccionar</option>
+            <option value="1">Sí</option>
+            <option value="0">No</option>
+          </select>
+          <input
+            *ngIf="field.dataType !== 3"
+            [type]="field.dataType === 2 ? 'number' : field.dataType === 4 ? 'date' : 'text'"
+            [name]="'spec-' + field.id"
+            [attr.name]="'spec-' + field.id"
+            [(ngModel)]="values[field.id]"
+            [required]="field.required"
+            maxlength="500"
+            step="any"
+          />
+        </label>
+      </div>
+    </fieldset>
+    <fieldset *ngIf="!loading && form.expectedVersion" [disabled]="busy">
+      <legend>Precio y depreciación</legend>
+      <label *ngIf="!original.valuationConfigured" class="check-label"
+        ><input type="checkbox" name="withValuation" [(ngModel)]="withValuation" />Registrar
+        valoración</label
+      >
+      <div class="form-grid" *ngIf="withValuation">
+        <label
+          >Categoría contable *<select
+            name="accountingCategoryId"
+            [ngModel]="form.accountingCategoryId"
+            (ngModelChange)="policyChanged($event)"
+            required
+          >
+            <option [ngValue]="null">Seleccionar</option>
+            <option *ngFor="let policy of policies" [ngValue]="policy.categoryId">
+              {{ policy.name }}
+            </option>
+          </select></label
+        >
+        <label
+          >Precio por unidad (S/) *<input
+            name="unitPrice"
+            [(ngModel)]="form.unitPrice"
+            inputmode="decimal"
+            pattern="[0-9]+([.,][0-9]{1,2})?"
+            required
+        /></label>
+        <label
+          >Valor residual (S/) *<input
+            name="residualValue"
+            [(ngModel)]="form.residualValue"
+            inputmode="decimal"
+            pattern="[0-9]+([.,][0-9]{1,2})?"
+            required
+        /></label>
+        <label
+          >Tratamiento<select name="depreciable" [(ngModel)]="form.depreciable">
+            <option [ngValue]="true">Depreciable</option>
+            <option [ngValue]="false">No depreciable</option>
+          </select></label
+        >
+        <label *ngIf="form.depreciable"
+          >Vida útil (meses) *<input
+            name="usefulLifeMonths"
+            type="number"
+            [(ngModel)]="form.usefulLifeMonths"
+            min="1"
+            max="1200"
+            step="1"
+            required
+        /></label>
+        <label
+          >Disponible para uso desde<input
+            name="availableForUseDate"
+            type="date"
+            [(ngModel)]="form.availableForUseDate"
+        /></label>
+      </div>
+    </fieldset>
+    <label *ngIf="!loading && form.expectedVersion" class="asset-edit-reason"
+      >Motivo del cambio *<textarea
+        name="reason"
+        [(ngModel)]="form.reason"
         required
+        maxlength="500"
+        rows="2"
         [disabled]="busy"
-        autocomplete="off"
-    /></label>
-    <p class="asset-name-help">
-      Este cambio se aplica únicamente a este activo. El código patrimonial, el QR, el tipo de
-      producto y los demás datos se conservan. La modificación queda registrada en auditoría.
-    </p>
+      ></textarea>
+    </label>
   </div>
   <div class="modal-footer">
     <button type="button" class="button secondary" [disabled]="busy" (click)="cancel.emit()">
-      Cancelar</button
-    ><button type="submit" class="button primary" [disabled]="busy || !canSave">
-      {{ busy ? 'Guardando…' : 'Guardar nombre' }}
+      Cancelar
+    </button>
+    <button
+      type="submit"
+      class="button primary"
+      [disabled]="busy || loading || !canSave || editForm.invalid"
+    >
+      {{ busy ? 'Guardando…' : 'Guardar' }}
     </button>
   </div>
 </form>

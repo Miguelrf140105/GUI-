@@ -8,6 +8,8 @@ import { Row } from '../../models/shared.model';
   styles: [':host { display: contents; }'],
 })
 export class IngresoDetalleComponent implements OnInit {
+  linesPage = 0;
+  unitsPage = 0;
   @Input() row: Row = {};
   @Output() loaded = new EventEmitter<{ lines: Row[]; documents: Row[]; units?: Row[] }>();
   detail: { lines: Row[]; documents: Row[]; units?: Row[] } | null = null;

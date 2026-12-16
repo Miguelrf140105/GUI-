@@ -1,0 +1,25 @@
+:host { display: contents; }
+.access-scope {
+  .scope-help { margin: 8px 0 14px; color: #708368; font-size: 12px; line-height: 1.5; }
+  .scope-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .scope-choice { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; padding: 14px; border: 1px solid #dfe6de; border-radius: 8px; cursor: pointer; }
+  .scope-choice-selected { border-color: #27866b; background: #f1f8f4; }
+  .scope-choice input[type='radio'] { width: 16px; height: 16px; flex: 0 0 16px; margin: 2px 0 0; padding: 0; accent-color: #27866b; }
+  .scope-choice span { display: grid; gap: 5px; }
+  .scope-choice strong { font-size: 12px; color: #233c36; }
+  .scope-choice small { font-size: 11px; font-weight: 400; color: #708368; line-height: 1.5; }
+  .scope-details { display: grid; gap: 18px; margin-top: 18px; }
+  .scope-picker { padding: 16px; border: 1px solid #e4ecdc; border-radius: 8px; }
+  h4 { margin: 0; font-size: 12px; color: #233c36; }
+  .scope-add { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+  .scope-add > span { font-size: 11px; color: #708368; }
+  .scope-empty { padding: 12px; margin: 10px 0 0; border: 1px dashed #dfe6de; border-radius: 7px; font-size: 12px; color: #708368; }
+  .scope-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+  .scope-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; background: #f5f8f4; border-radius: 7px; }
+  .scope-list li > span { min-width: 0; overflow-wrap: anywhere; font-size: 12px; }
+  .scope-list button { flex-shrink: 0; }
+}
+@media (max-width: 600px) {
+  .access-scope .scope-modes { grid-template-columns: 1fr; }
+  .access-scope .scope-add .button { width: 100%; }
+}

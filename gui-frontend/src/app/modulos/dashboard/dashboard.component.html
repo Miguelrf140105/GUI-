@@ -1,14 +1,14 @@
 <div class="page-heading">
   <div>
     <div class="eyebrow">GESTIÓN UNIVERSITARIA <span>/</span> VISTA GENERAL</div>
-    <h1>Todo en su lugar.</h1>
-    <p>Una mirada clara a los bienes de tu universidad.</p>
+    <h1>Resumen del inventario</h1>
+    <p>Consulta tus bienes, sigue los movimientos y revisa lo que está pendiente.</p>
   </div>
   <button *ngIf="auth.can(302) && auth.can(1402)" class="button primary" (click)="modal = true">
     <gui-icon name="Plus"></gui-icon>Registrar bienes
   </button>
 </div>
-<div *ngIf="error" class="alert error" role="alert">{{ error }}</div>
+<ng-container [guiNotify]="error ? error : ''" tone="error"></ng-container>
 <gui-loading *ngIf="loading"></gui-loading
 ><ng-container *ngIf="!loading"
   ><div class="dashboard-topline">
@@ -45,19 +45,35 @@
         <span class="legend">Eventos del Kardex</span>
       </div>
       <div class="area-chart" *ngIf="analytics.monthly.length">
-        <svg viewBox="0 0 680 220" role="img" aria-label="Actividad mensual del Kardex, incluidos los ingresos">
+        <svg viewBox="0 0 680 220" role="img" [attr.aria-label]="chartDescription">
           <line x1="45" x2="635" y1="180" y2="180" stroke="#dbe8df"></line>
+          <line x1="45" x2="635" y1="50" y2="50" stroke="#dbe8df" stroke-dasharray="4 5"></line>
+          <text x="33" y="54" text-anchor="end" class="chart-axis">{{ chartMax }}</text>
+          <text x="33" y="184" text-anchor="end" class="chart-axis">0</text>
           <polyline [attr.points]="points" fill="none" stroke="#13877d" stroke-width="3"></polyline>
-          <text
-            *ngFor="let month of analytics.monthly; let index = index"
-            [attr.x]="45 + (index * 590) / 5"
-            y="210"
-            text-anchor="middle"
-            fill="#8a9b98"
-            font-size="10"
-          >
-            {{ month.label }}
-          </text>
+          <g *ngFor="let point of chartPoints">
+            <circle
+              [attr.cx]="point.x"
+              [attr.cy]="point.y"
+              r="4"
+              fill="#176d59"
+              stroke="#fff"
+              stroke-width="2"
+            >
+              <title>{{ point.label }}: {{ point.count }} eventos</title>
+            </circle>
+            <text
+              [attr.x]="point.x"
+              [attr.y]="point.y - 12"
+              text-anchor="middle"
+              class="chart-value"
+            >
+              {{ point.count }}
+            </text>
+            <text [attr.x]="point.x" y="210" text-anchor="middle" class="chart-month">
+              {{ point.label }}
+            </text>
+          </g>
         </svg>
       </div>
       <gui-empty
@@ -101,7 +117,7 @@
       </button>
     </div>
     <div class="table-scroll" *ngIf="recent.length">
-      <table>
+      <table class="mobile-card-table" role="table">
         <thead>
           <tr>
             <th>Activo</th>
@@ -112,10 +128,10 @@
         </thead>
         <tbody>
           <tr *ngFor="let row of recent">
-            <td>{{ row.code }}</td>
-            <td>{{ row.type }}</td>
-            <td>{{ row.destination || '—' }}</td>
-            <td><gui-badge [value]="row.status"></gui-badge></td>
+            <td data-label="Activo">{{ row.code }}</td>
+            <td data-label="Movimiento">{{ row.type }}</td>
+            <td data-label="Destino">{{ row.destination || '—' }}</td>
+            <td data-label="Situación"><gui-badge [value]="row.status"></gui-badge></td>
           </tr>
         </tbody>
       </table>

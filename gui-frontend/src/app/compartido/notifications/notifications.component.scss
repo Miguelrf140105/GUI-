@@ -1,0 +1,68 @@
+:host {
+  display: contents;
+}
+.notification-stack {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 10000;
+  display: grid;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+.notification {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  color: #203b34;
+  background: #fff;
+  border: 1px solid #e0e8e3;
+  border-left: 4px solid #377aab;
+  border-radius: 12px;
+  box-shadow: 0 8px 28px #123e2820;
+  pointer-events: auto;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.notification p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.notification-icon {
+  font-weight: 700;
+  color: #377aab;
+}
+.notification button {
+  padding: 0 3px;
+  color: #5b7067;
+  font-size: 20px;
+  line-height: 1;
+}
+.notification--success {
+  border-left-color: #177b6e;
+}
+.notification--success .notification-icon {
+  color: #177b6e;
+}
+.notification--warning {
+  border-left-color: #ad6b13;
+}
+.notification--warning .notification-icon {
+  color: #ad6b13;
+}
+.notification--error {
+  border-left-color: #bb4141;
+}
+.notification--error .notification-icon {
+  color: #bb4141;
+}
+@media (max-width: 600px) {
+  .notification-stack {
+    top: max(12px, env(safe-area-inset-top));
+    right: 16px;
+  }
+}
