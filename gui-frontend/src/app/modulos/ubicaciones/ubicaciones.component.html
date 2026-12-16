@@ -1,1 +1,3 @@
-<gui-listado [moduleId]="50"></gui-listado>
+<nav aria-label="Vista de ubicaciones" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px"><button type="button" class="button" [class.secondary]="!map" [attr.aria-pressed]="map" (click)="map=true">Mapa 3D</button><button type="button" class="button" [class.secondary]="map" [attr.aria-pressed]="!map" (click)="map=false">Administrar ubicaciones</button></nav>
+<gui-mapa-edificio *ngIf="map"></gui-mapa-edificio>
+<gui-listado *ngIf="!map" [moduleId]="50"></gui-listado>

@@ -2755,5 +2755,63 @@
     "operations": {
       "1": "Registrar familia de producto"
     }
+  },
+  {
+    "procedure": "INV.CON_MAPA",
+    "kind": "read",
+    "types": [
+      1
+    ],
+    "implementationMigration": 48,
+    "legacyAdapters": [],
+    "signatureMigration": 48,
+    "parameterConvention": "BDKM",
+    "parameters": {},
+    "entityScoped": true,
+    "signature": [
+      {
+        "name": "@LITIPSQL",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUSUARI",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIUBICAC",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LIOFFSET",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      },
+      {
+        "name": "@LITOMAR",
+        "type": "int",
+        "length": "4",
+        "precision": "10",
+        "scale": "0",
+        "output": "0"
+      }
+    ],
+    "operations": {
+      "1": "Consultar equipos de una ubicación autorizada"
+    }
   }
 ]

@@ -1,0 +1,120 @@
+<section class="map-heading">
+  <div>
+    <span class="eyebrow">EXPLORA TU SEDE</span>
+    <h1>Edificio UNID</h1>
+    <p>Elige un piso y descubre sus ambientes y equipos.</p>
+  </div>
+  <label
+    >Piso<select
+      aria-label="Seleccionar piso"
+      [ngModel]="floorNumber"
+      (ngModelChange)="selectFloor($event)"
+    >
+      <option [ngValue]="null">Todo el edificio</option>
+      <option *ngFor="let f of floors" [ngValue]="f.number">Piso {{ f.number }}</option>
+    </select></label
+  >
+</section>
+<p *ngIf="loading" role="status">Cargando ubicaciones…</p>
+<p *ngIf="!loading && !auth.can(501)">No tienes acceso a las ubicaciones.</p>
+<p *ngIf="!loading && auth.can(501) && !floors.length">
+  {{
+    loadError
+      ? 'El mapa no está disponible en este momento.'
+      : 'No hay ambientes disponibles para tu sesión en este plano.'
+  }}
+</p>
+<div class="map-layout" *ngIf="!loading && floors.length">
+  <section class="map-card">
+    <div class="map-toolbar">
+      <button type="button" *ngIf="floorNumber !== null" (click)="selectFloor(null)">
+        ← Edificio</button
+      ><strong>{{ floorNumber === null ? 'Vista del edificio' : 'Piso ' + floorNumber }}</strong
+      ><button type="button" *ngIf="room" (click)="focusRoom = !focusRoom">
+        {{ focusRoom ? 'Ver piso completo' : 'Acercar ambiente' }}
+      </button>
+    </div>
+    <div class="scene" *ngIf="!graphicError">
+      <gui-building-scene
+        [floors]="floors"
+        [floorNumber]="floorNumber"
+        [roomKey]="roomKey"
+        [assets]="assets"
+        [focusRoom]="focusRoom"
+        (floorPicked)="selectFloor($event)"
+        (roomPicked)="selectRoom($event)"
+        (assetPicked)="openAsset($event)"
+        (unavailable)="graphicError = $event"
+      ></gui-building-scene>
+    </div>
+    <p class="fallback" *ngIf="graphicError">
+      El visor 3D no está disponible en este dispositivo. Usa los selectores para consultar los
+      ambientes.
+    </p>
+    <div class="floor-strip" aria-label="Pisos">
+      <button
+        type="button"
+        *ngFor="let f of floors"
+        [class.active]="floorNumber === f.number"
+        [attr.aria-pressed]="floorNumber === f.number"
+        (click)="selectFloor(f.number)"
+      >
+        {{ f.number }}
+      </button>
+    </div>
+    <p class="caption">
+      Distribución aproximada · Mobiliario ilustrativo · Marcadores de equipos con posición
+      referencial.
+    </p>
+  </section>
+  <aside class="details">
+    <span class="eyebrow">AMBIENTES Y EQUIPOS</span>
+    <h2>{{ floorNumber === null ? 'Selecciona un piso' : 'Explora el piso ' + floorNumber }}</h2>
+    <p *ngIf="floorNumber === null">
+      Haz clic en el edificio o elige un piso para ver su distribución desde arriba.
+    </p>
+    <label *ngIf="floorNumber !== null"
+      >Ambiente<select
+        aria-label="Seleccionar ambiente"
+        [ngModel]="roomKey"
+        (ngModelChange)="selectRoom($event)"
+      >
+        <option [ngValue]="null">Selecciona un ambiente</option>
+        <option *ngFor="let r of rooms" [ngValue]="r.key">{{ r.location?.name }}</option>
+      </select></label
+    >
+    <ng-container *ngIf="room as selected"
+      ><h3>{{ selected.location?.name }}</h3>
+      <p class="code">{{ selected.location?.code }}</p>
+      <p *ngIf="!auth.can(301)">No tienes permiso para consultar los equipos.</p>
+      <ng-container *ngIf="auth.can(301)"
+        ><p *ngIf="loadingAssets" role="status">Cargando equipos…</p>
+        <p *ngIf="!loadingAssets && !assets.length">Sin equipos registrados en este ambiente.</p>
+        <button
+          type="button"
+          class="asset"
+          *ngFor="let item of assets"
+          (click)="openAsset(item.id)"
+        >
+          <span class="asset-icon">▣</span
+          ><span
+            ><strong>{{ item.name }}</strong
+            ><small>{{ item.code }} · {{ item.status }}</small></span
+          ><span aria-hidden="true">›</span>
+        </button>
+        <nav class="paging" *ngIf="page > 0 || hasMore" aria-label="Páginas de equipos">
+          <button type="button" [disabled]="page === 0 || loadingAssets" (click)="paginate(-1)">
+            Anterior</button
+          ><span>{{ page + 1 }}</span
+          ><button type="button" [disabled]="!hasMore || loadingAssets" (click)="paginate(1)">
+            Siguiente
+          </button>
+        </nav>
+      </ng-container>
+    </ng-container>
+  </aside>
+</div>
+<gui-ficha *ngIf="asset" [asset]="asset" (close)="asset = null" (qr)="qrAsset = $event"></gui-ficha>
+<gui-modal *ngIf="qrAsset" title="Etiqueta QR" (close)="qrAsset = null">
+  <gui-qr [asset]="qrAsset"></gui-qr>
+</gui-modal>

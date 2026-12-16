@@ -4,4 +4,4 @@ import { Component } from '@angular/core';
   templateUrl: './ubicaciones.component.html',
   styles: [':host { display: contents; }'],
 })
-export class UbicacionesComponent {}
+export class UbicacionesComponent { map=true; }

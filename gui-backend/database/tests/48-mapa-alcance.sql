@@ -1,0 +1,42 @@
+-- Ejecutar únicamente sobre una copia restaurada de GUI_BP. Las modificaciones se revierten.
+:ON ERROR EXIT
+SET NOCOUNT ON;
+SET XACT_ABORT ON;
+IF DB_NAME() NOT LIKE N'GUI_MAP_TEST[_]%'
+    THROW 51002,N'Esta prueba requiere una base aislada GUI_MAP_TEST_.',1;
+BEGIN TRANSACTION;
+DECLARE @actor INT=(SELECT TOP 1 ID_USUARIO FROM SEC.USUARIO WHERE SEC.fnTienePermiso(ID_USUARIO,501)=1 AND SEC.fnTienePermiso(ID_USUARIO,301)=1 ORDER BY ID_USUARIO);
+DECLARE @location INT=(SELECT TOP 1 ID_UBICACION_ACTUAL FROM INV.ACTIVO WHERE ESTADO_REGISTRO<>2 ORDER BY ID_ACTIVO DESC);
+DECLARE @other INT=(SELECT TOP 1 ID_UBICACION FROM INV.UBICACION WHERE ID_UBICACION<>@location AND ESTADO_REGISTRO<>2);
+IF @actor IS NULL OR @location IS NULL OR @other IS NULL THROW 51002,N'Faltan datos para probar el mapa.',1;
+DELETE FROM SEC.USUARIO_ALCANCE WHERE ID_USUARIO=@actor;
+INSERT INTO SEC.USUARIO_ALCANCE(ID_USUARIO,ID_UBICACION) VALUES(@actor,@location);
+-- La lectura autorizada debe ejecutar el SELECT real, no solo compilar el procedimiento.
+EXEC INV.CON_MAPA @LITIPSQL=1,@LIUSUARI=@actor,@LIUBICAC=@location,@LIOFFSET=0,@LITOMAR=11;
+BEGIN TRY
+    EXEC INV.CON_MAPA @LITIPSQL=1,@LIUSUARI=@actor,@LIUBICAC=@other;
+    THROW 52000,N'Fallo: ubicación ajena admitida.',1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER()<>51003 THROW;
+END CATCH;
+BEGIN TRY
+    EXEC INV.CON_MAPA @LITIPSQL=1,@LIUSUARI=@actor,@LIUBICAC=@location,@LITOMAR=12;
+    THROW 52000,N'Fallo: paginación sin límite.',1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER()<>51002 THROW;
+END CATCH;
+-- THROW con XACT_ABORT puede finalizar la transacción: las pruebas siguientes usan otro bloque.
+IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;
+BEGIN TRANSACTION;
+DELETE FROM SEC.USUARIO_ROL WHERE ID_USUARIO=@actor;
+BEGIN TRY
+    EXEC INV.CON_MAPA @LITIPSQL=1,@LIUSUARI=@actor,@LIUBICAC=@location;
+    THROW 52000,N'Fallo: lectura sin permisos admitida.',1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER()<>51003 THROW;
+END CATCH;
+IF @@TRANCOUNT>0 ROLLBACK TRANSACTION;
+PRINT N'Consulta del mapa y rechazo de alcance, paginación y permisos verificados.';

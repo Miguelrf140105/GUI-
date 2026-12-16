@@ -1,0 +1,62 @@
+-- Migración 48: consulta de equipos del mapa. No cambia tablas, activos ni ubicaciones.
+:ON ERROR EXIT
+SET ANSI_NULLS ON;
+SET QUOTED_IDENTIFIER ON;
+SET XACT_ABORT ON;
+BEGIN TRANSACTION;
+GO
+IF OBJECT_ID(N'INV.CON_MAPA', N'P') IS NULL
+    EXEC(N'CREATE PROCEDURE INV.CON_MAPA AS RETURN;');
+GO
+/*
+ PROCEDIMIENTO : INV.CON_MAPA
+ PROPÓSITO     : CONSULTAR EQUIPOS DE UNA UBICACIÓN AUTORIZADA, CON PAGINACIÓN.
+ CONVENCIÓN    : @LITIPSQL local; LI entero. Contratos JDBC parametrizados.
+ SEGURIDAD     : identidad de sesión, permisos vigentes y alcance por ubicación/activo.
+*/
+ALTER PROCEDURE INV.CON_MAPA
+    @LITIPSQL INT,
+    @LIUSUARI INT,
+    @LIUBICAC INT,
+    @LIOFFSET INT = 0,
+    @LITOMAR INT = 11
+AS
+BEGIN
+    SET NOCOUNT ON;
+    IF @LITIPSQL IS NULL OR @LITIPSQL <> 1
+        THROW 51002, N'Tipo de operación no válido.', 1;
+    IF @LIUSUARI IS NULL OR @LIUSUARI <= 0
+        THROW 51003, N'Sesión no válida.', 1;
+    IF SEC.fnTienePermiso(@LIUSUARI,501)=0 OR SEC.fnTienePermiso(@LIUSUARI,301)=0
+        THROW 51003, N'Permiso insuficiente.', 1;
+    IF NOT EXISTS (
+        SELECT 1 FROM INV.UBICACION u
+        INNER JOIN SEC.fnUbicaciones(@LIUSUARI) p ON p.ID_UBICACION=u.ID_UBICACION
+        WHERE u.ID_UBICACION=@LIUBICAC AND u.ESTADO_REGISTRO<>2
+    ) THROW 51003, N'Ubicación fuera de su alcance.', 1;
+    IF @LIOFFSET IS NULL OR @LIOFFSET<0 OR @LIOFFSET>1000000
+       OR @LITOMAR IS NULL OR @LITOMAR<1 OR @LITOMAR>11
+        THROW 51002, N'Paginación no válida.', 1;
+
+    -- Solo activos asignados a este ID. La geometría del navegador no determina el acceso.
+    SELECT a.ID_ACTIVO AS id, a.ID_ITEM AS productId,
+           a.CODIGO_PATRIMONIAL AS code, a.TOKEN_QR AS token,
+           COALESCE(a.NOMBRE_PRODUCTO,i.DESCRIPCION) AS name,
+           i.MARCA AS brand, i.MODELO AS model, f.NOMBRE AS family,
+           a.NUMERO_SERIE AS serial, a.ID_UBICACION_ACTUAL AS locationId,
+           u.NOMBRE AS location, r.NOMBRE AS responsible,
+           a.ESTADO_REGISTRO AS stateId, e.DESCRIPCION AS status
+    FROM INV.ACTIVO a
+    INNER JOIN INV.ITEM i ON i.ID_ITEM=a.ID_ITEM
+    INNER JOIN INV.FAMILIA_PRODUCTO f ON f.ID_FAMILIA=i.ID_FAMILIA
+    INNER JOIN INV.UBICACION u ON u.ID_UBICACION=a.ID_UBICACION_ACTUAL
+    LEFT JOIN SEC.USUARIO r ON r.ID_USUARIO=a.ID_RESPONSABLE
+    INNER JOIN SYST.ESTADO_REGISTROS e ON e.ESTADO_REGISTRO=a.ESTADO_REGISTRO
+    WHERE a.ID_UBICACION_ACTUAL=@LIUBICAC AND a.ESTADO_REGISTRO<>2
+      AND SEC.fnPuedeActivo(@LIUSUARI,a.ID_ACTIVO)=1
+    ORDER BY a.ID_ACTIVO DESC
+    OFFSET @LIOFFSET ROWS FETCH NEXT @LITOMAR ROWS ONLY;
+END;
+GO
+COMMIT TRANSACTION;
+GO

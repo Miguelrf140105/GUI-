@@ -30,6 +30,8 @@ SQL Server 2014: instancia `.\SQLEXPRESS`, conexión `localhost:1444`, autentica
 
 ## Maqueta del edificio
 
+El [mapa 3D integrado](docs/MAPA-3D.md) está en **Ubicaciones → Mapa 3D**. Permite explorar los ocho pisos y consultar los equipos autorizados de cada ambiente. Conserva la administración de ubicaciones y requiere la migración 48 en instalaciones existentes.
+
 La [maqueta 3D de los ocho pisos](docs/prototipos/edificio-3d/README.md) se puede abrir desde `docs/prototipos/edificio-3d/index.html`. Es un prototipo independiente del inventario, con distribución y mobiliario aproximados.
 
 Los respaldos de datos y las configuraciones privadas permanecen locales y están excluidos de Git.
